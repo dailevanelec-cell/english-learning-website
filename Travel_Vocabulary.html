@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Vocabulary Game</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+.game {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px #0001;
+  text-align: center;
+}
+h1 { color: #087e8b; margin-bottom: 5px; }
+.subtitle { color: #64748b; }
+.progress {
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 22px 0;
+}
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #0d9488;
+  transition: .3s;
+}
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+  font-weight: bold;
+}
+.question {
+  margin: 25px 0;
+  padding: 30px 15px;
+  background: #ecfeff;
+  border-radius: 15px;
+}
+.question small { color: #64748b; }
+.question h2 {
+  font-size: 30px;
+  color: #0f766e;
+  margin: 15px 0 5px;
+}
+input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+}
+input:focus { border-color: #0d9488; }
+button {
+  padding: 13px 20px;
+  margin: 8px 4px;
+  border: none;
+  border-radius: 9px;
+  background: #0d9488;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { opacity: .85; }
+.secondary { background: #64748b; }
+.feedback {
+  min-height: 55px;
+  margin: 18px 0;
+  font-weight: bold;
+  line-height: 1.6;
+}
+.correct { color: #15803d; }
+.wrong { color: #dc2626; }
+.hint { color: #d97706; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h1>✈️ TRAVEL VOCABULARY</h1>
+  <p class="subtitle">Mini Game – Luyện tập từ vựng tiếng Anh</p>
+
+  <div class="stats">
+    <span id="count">Câu: 1/28</span>
+    <span id="score">Điểm: 0</span>
+    <span id="accuracy">Đúng: 0%</span>
+  </div>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="question">
+    <small>HÃY DỊCH TỪ TIẾNG VIỆT SANG TIẾNG ANH</small>
+    <h2 id="vietnamese"></h2>
+    <small>Hãy nhập đáp án của bạn bên dưới</small>
+  </div>
+
+  <input id="answer" type="text"
+    placeholder="Nhập từ tiếng Anh..."
+    autocomplete="off">
+
+  <div class="feedback" id="feedback"></div>
+
+  <button id="checkBtn" onclick="checkAnswer()">
+    Kiểm tra đáp án
+  </button>
+
+  <button id="nextBtn" class="hidden" onclick="nextQuestion()">
+    Câu tiếp theo →
+  </button>
+
+  <div>
+    <button class="secondary" onclick="restart()">↻ Làm lại</button>
+    <button class="secondary" onclick="shuffle()">🔀 Xáo trộn</button>
+  </div>
+</div>
+
+<script>
+const words = [
+  ["Du lịch nước ngoài", "travel abroad"],
+  ["Đi leo núi", "go hiking"],
+  ["Phong cảnh", "landscape"],
+  ["Món ăn địa phương", "local food"],
+  ["Ở lại / lưu trú", "stay"],
+  ["Máy bay", "airplane"],
+  ["Bãi biển", "beach"],
+  ["Đặc sản", "specialty"],
+  ["Thăm / tham quan", "visit"],
+  ["Tàu hỏa", "train"],
+  ["Núi", "mountain"],
+  ["Quà lưu niệm", "souvenir"],
+  ["Chụp ảnh", "take pictures"],
+  ["Xe buýt", "bus"],
+  ["Dòng sông", "river"],
+  ["Nổi tiếng", "famous"],
+  ["Tham gia", "join"],
+  ["Xe máy", "motorbike"],
+  ["Địa điểm lịch sử", "historical place"],
+  ["Đặc biệt", "special"],
+  ["Đi cắm trại", "go camping"],
+  ["Tàu du lịch", "cruise ship"],
+  ["Địa điểm du lịch", "tourist place"],
+  ["Hấp dẫn", "attractive"],
+  ["Khám phá", "explore"],
+  ["Thời tiết", "weather"],
+  ["Văn hóa", "culture"],
+  ["Đi tham quan ngắm cảnh", "go sightseeing"]
+];
+
+let quiz = [...words];
+let index = 0;
+let score = 0;
+let correct = 0;
+let attempted = 0;
+let locked = false;
+
+const $ = id => document.getElementById(id);
+
+function normalize(text) {
+  return text.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function render() {
+  locked = false;
+  $("vietnamese").textContent = quiz[index][0];
+  $("answer").value = "";
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("checkBtn").classList.remove("hidden");
+  $("nextBtn").classList.add("hidden");
+  $("count").textContent = `Câu: ${index + 1}/${quiz.length}`;
+  $("score").textContent = `Điểm: ${score}`;
+  $("accuracy").textContent =
+    `Đúng: ${attempted ? Math.round(correct / attempted * 100) : 0}%`;
+  $("bar").style.width = `${index / quiz.length * 100}%`;
+  $("answer").focus();
+}
+
+function checkAnswer() {
+  if (locked) return;
+
+  const input = $("answer").value;
+  const expected = quiz[index][1];
+
+  if (!input.trim()) {
+    $("feedback").textContent =
+      "⚠️ Bạn chưa nhập câu trả lời. Hãy thử lại nhé!";
+    $("feedback").className = "feedback hint";
+    $("answer").focus();
+    return;
+  }
+
+  attempted++;
+  locked = true;
+
+  if (normalize(input) === normalize(expected)) {
+    score++;
+    correct++;
+    $("feedback").textContent = "🎉 Chính xác! Bạn làm rất tốt!";
+    $("feedback").className = "feedback correct";
+  } else {
+    $("feedback").innerHTML =
+      `❌ Chưa chính xác!<br>Đáp án đúng là: <strong>${expected}</strong>`;
+    $("feedback").className = "feedback wrong";
+  }
+
+  $("score").textContent = `Điểm: ${score}`;
+  $("accuracy").textContent =
+    `Đúng: ${Math.round(correct / attempted * 100)}%`;
+
+  $("checkBtn").classList.add("hidden");
+  $("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  if (index < quiz.length - 1) {
+    index++;
+    render();
+  } else {
+    finish();
+  }
+}
+
+function finish() {
+  $("vietnamese").textContent = "HOÀN THÀNH!";
+  $("bar").style.width = "100%";
+  $("count").textContent = `Đã học: ${quiz.length}/${quiz.length}`;
+  $("feedback").className = "feedback correct";
+  $("feedback").textContent =
+    `🎊 Bạn đã hoàn thành! Điểm: ${score}/${quiz.length}. ` +
+    `Số câu đúng lần đầu: ${correct}/${attempted}.`;
+  $("answer").classList.add("hidden");
+  $("checkBtn").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+}
+
+function restart() {
+  quiz = [...words];
+  index = 0;
+  score = 0;
+  correct = 0;
+  attempted = 0;
+  $("answer").classList.remove("hidden");
+  render();
+}
+
+function shuffle() {
+  quiz = [...words].sort(() => Math.random() - 0.5);
+  index = 0;
+  score = 0;
+  correct = 0;
+  attempted = 0;
+  $("answer").classList.remove("hidden");
+  render();
+}
+
+$("answer").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    if (locked) nextQuestion();
+    else checkAnswer();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
