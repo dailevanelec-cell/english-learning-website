@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488">
+<title>English Learning — Travel</title>
+<style>
+:root{--teal:#0d9488;--teal-dark:#0f766e;--cyan:#06b6d4;--ink:#17313b;--muted:#64748b;--line:#dbe7eb;--bg:#f2f8fa;--white:#fff;--good:#15803d;--bad:#dc2626;--soft:#e8fbfa}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#effafa,#f4f7fb);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh;padding:28px 16px 48px}
+button,input,textarea{font:inherit}.shell{max-width:920px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 20px}.brand{font-weight:850;letter-spacing:.04em;color:var(--teal-dark)}.tag{font-size:12px;color:var(--teal-dark);background:#d9f7f3;padding:7px 11px;border-radius:999px;font-weight:750}
+.hero{text-align:center;margin:22px 0 20px}.hero h1{margin:0;color:#087e8b;font-size:clamp(27px,5vw,38px)}.hero p{color:var(--muted);margin:8px 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:14px;padding:13px 10px;cursor:pointer;font-weight:750;transition:.2s}.tab span{display:block;font-size:11px;font-weight:550;margin-top:4px}.tab.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 18px #0d948833}.tab:disabled{opacity:.55}
+.card{background:#fff;border:1px solid #e3edf0;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 16px 45px #0f485010}.level-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--teal);font-weight:850}.level-head h2{margin:5px 0;font-size:24px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 12px}.stat{background:#f4f9fa;border-radius:13px;padding:12px;text-align:center;font-weight:750}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-bottom:4px}.progress{height:9px;background:#e6eef1;border-radius:20px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width .25s}
+.prompt{background:var(--soft);border-radius:18px;padding:24px 16px;text-align:center;margin:20px 0}.prompt small{color:#54727a;font-weight:700;font-size:11px;letter-spacing:.06em}.prompt h3{font-size:clamp(23px,4vw,30px);color:var(--teal-dark);margin:10px 0 4px}.answer{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:12px;text-align:center;font-size:18px;outline:none;color:var(--ink)}.answer:focus,textarea:focus{border-color:var(--teal)}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:15px 0}.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--teal);color:#fff;font-weight:800;cursor:pointer;transition:.15s}.btn:hover{filter:brightness(.95);transform:translateY(-1px)}.btn.secondary{background:#64748b}.btn.light{background:#e5f6f5;color:var(--teal-dark)}.btn.outline{background:#fff;color:var(--teal-dark);border:1px solid #9ddbd5}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.feedback{min-height:30px;text-align:center;font-weight:750;line-height:1.6;margin:12px 0}.correct{color:var(--good)}.wrong{color:var(--bad)}.hint{color:#b7791f}.hidden{display:none!important}.summary{background:#f3faf9;border:1px solid #d4efeb;border-radius:17px;padding:20px;margin-top:18px}.summary h3{margin:0 0 8px;color:var(--teal-dark)}.wrong-list{padding-left:20px;line-height:1.8}.sentence-note{font-size:13px;color:var(--muted);text-align:center;margin:10px}.are-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.are-box{background:#f7fbfc;border:1px solid var(--line);border-radius:15px;padding:13px}.are-box label{display:block;font-weight:850;color:var(--teal-dark);margin-bottom:8px}.are-box textarea{width:100%;min-height:100px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;padding:11px;outline:none}.sample{background:#f0fbfa;border-left:4px solid var(--teal);border-radius:12px;padding:17px;margin-top:16px;line-height:1.8}.sample p{margin:5px 0}.footer{text-align:center;color:#82949a;font-size:12px;margin:18px 0}.pill{display:inline-block;border-radius:999px;background:#e6f7f5;color:var(--teal-dark);font-size:12px;padding:6px 10px;font-weight:800}
+@media(max-width:620px){body{padding:16px 11px 30px}.tabs{gap:6px}.tab{padding:11px 5px;font-size:13px}.tab span{font-size:10px}.stats{gap:6px}.stat{padding:10px 4px;font-size:13px}.are-grid{grid-template-columns:1fr}.are-box textarea{min-height:75px}.top{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand">✈ ENGLISH LEARNING</div><div class="tag">TRAVEL • BEGINNER</div></header>
+<section class="hero"><h1>Travel English Journey</h1><p>Học từ vựng · Đặt câu · Giao tiếp tự tin</p></section>
+<nav class="tabs" aria-label="Chọn cấp độ">
+<button class="tab active" data-level="1">LEVEL 1<span>Vocabulary · 28 từ</span></button>
+<button class="tab" data-level="2">LEVEL 2<span>Short Sentences · 12 câu</span></button>
+<button class="tab" data-level="3">LEVEL 3<span>A-R-E · 5 câu hỏi</span></button>
+</nav>
+<main class="card">
+<section id="level1">
+<div class="level-head"><div><div class="eyebrow">LEVEL 1 — VOCABULARY</div><h2>Dò bài từ vựng</h2><div class="muted">Dịch nghĩa tiếng Việt sang tiếng Anh.</div></div><span class="pill" id="l1-status">Đang luyện tập</span></div>
+<div class="stats"><div class="stat"><small>CÂU</small><span id="l1-count">1/28</span></div><div class="stat"><small>ĐIỂM</small><span id="l1-score">0</span></div><div class="stat"><small>ĐÚNG</small><span id="l1-accuracy">0%</span></div></div>
+<div class="progress"><div class="bar" id="l1-bar"></div></div>
+<div class="prompt"><small>HÃY DỊCH TỪ TIẾNG VIỆT SANG TIẾNG ANH</small><h3 id="l1-vn"></h3><small>Nhập đáp án của bạn bên dưới</small></div>
+<input class="answer" id="l1-input" placeholder="Type your answer..." autocomplete="off">
+<div class="feedback" id="l1-feedback" aria-live="polite"></div>
+<div class="actions"><button class="btn" id="l1-check">Kiểm tra đáp án</button><button class="btn light hidden" id="l1-next">Câu tiếp theo →</button><button class="btn outline" id="l1-hint">Gợi ý</button><button class="btn light" id="l1-speak">🔊 Nghe từ mẫu</button></div>
+<div class="actions"><button class="btn secondary" id="l1-restart">↻ Làm lại</button><button class="btn secondary" id="l1-shuffle">🔀 Xáo trộn</button></div>
+<div id="l1-summary" class="summary hidden"></div>
+</section>
+<section id="level2" class="hidden">
+<div class="level-head"><div><div class="eyebrow">LEVEL 2 — SHORT SENTENCES</div><h2>Soạn câu ngắn</h2><div class="muted">Dịch nghĩa tiếng Việt thành câu tiếng Anh hoàn chỉnh.</div></div><span class="pill" id="l2-status">12 câu cơ bản</span></div>
+<div class="stats"><div class="stat"><small>CÂU</small><span id="l2-count">1/12</span></div><div class="stat"><small>ĐIỂM</small><span id="l2-score">0</span></div><div class="stat"><small>ĐÚNG</small><span id="l2-accuracy">0%</span></div></div>
+<div class="progress"><div class="bar" id="l2-bar"></div></div>
+<div class="prompt"><small>HÃY DỊCH SANG TIẾNG ANH</small><h3 id="l2-vn"></h3><small>Viết cả câu, không cần dấu chấm cuối câu</small></div>
+<input class="answer" id="l2-input" placeholder="Write a short sentence..." autocomplete="off">
+<div class="feedback" id="l2-feedback" aria-live="polite"></div>
+<div class="actions"><button class="btn" id="l2-check">Kiểm tra đáp án</button><button class="btn light hidden" id="l2-next">Câu tiếp theo →</button><button class="btn outline" id="l2-hint">Gợi ý 2 từ đầu</button></div>
+<div class="summary hidden" id="l2-summary"></div>
+</section>
+<section id="level3" class="hidden">
+<div class="level-head"><div><div class="eyebrow">LEVEL 3 — FULL ANSWER</div><h2>Giao tiếp theo phương pháp A-R-E</h2><div class="muted">Answer → Reason → Example. Trả lời, nêu lý do, đưa ví dụ.</div></div><span class="pill" id="l3-count">Câu hỏi 1/5</span></div>
+<div class="progress"><div class="bar" id="l3-bar"></div></div>
+<div class="prompt"><small>TRAVEL CONVERSATION</small><h3 id="l3-question"></h3><small>Viết 3 ý ngắn gọn bằng tiếng Anh</small></div>
+<div class="are-grid">
+<div class="are-box"><label>1. ANSWER</label><textarea id="are-answer" placeholder="I like... / I prefer..."></textarea></div>
+<div class="are-box"><label>2. REASON</label><textarea id="are-reason" placeholder="Because..."></textarea></div>
+<div class="are-box"><label>3. EXAMPLE</label><textarea id="are-example" placeholder="For example... / I can..."></textarea></div>
+</div>
+<div class="actions"><button class="btn" id="l3-finish">Hoàn thành & Xem mẫu</button><button class="btn light" id="l3-next" disabled>Câu hỏi tiếp theo →</button></div>
+<div class="summary hidden" id="l3-result"></div>
+</section>
+</main>
+<div class="footer">Practice a little every day. Small steps make big progress. ✨</div>
+</div>
+<script>
+// ===================== DỮ LIỆU BÀI HỌC =====================
+// Có thể thêm chủ đề mới bằng cách tạo bộ dữ liệu tương tự: Work, Daily Life...
+// Level 1: [Nghĩa tiếng Việt, từ/cụm từ tiếng Anh]
+const vocabData = [
+["Du lịch nước ngoài","Travel abroad"],["Ở lại / lưu trú","Stay"],["Thăm / tham quan","Visit"],["Chụp ảnh","Take pictures"],["Tham gia","Join"],["Đi cắm trại","Go Camping"],["Khám phá","Explore"],["Đi leo núi","Go hiking"],["Máy bay","Airplane"],["Tàu hỏa","Train"],["Xe buýt","Bus"],["Xe máy","Motorbike"],["Tàu du lịch","Cruise Ship"],["Thời tiết","Weather"],["Phong cảnh","Landscape"],["Bãi biển","Beach"],["Núi","Mountain"],["Dòng sông","River"],["Địa điểm lịch sử","Historical Place"],["Địa điểm du lịch","Tourist place"],["Văn hóa","Culture"],["Món ăn địa phương","Local food"],["Đặc sản","Specialty"],["Quà lưu niệm","Souvenir"],["Nổi tiếng","Famous"],["Đặc biệt","Special"],["Hấp dẫn","Attractive"],["Đi tham quan ngắm cảnh","Go sightseeing"]
+];
+// Level 2: mỗi câu mẫu ngắn, cơ bản, ứng dụng từ vựng Level 1
+const sentenceData = [
+["Tôi thích đi du lịch nước ngoài.","I like to travel abroad."],
+["Chúng tôi thăm một địa điểm lịch sử.","We visit a historical place."],
+["Món ăn địa phương rất đặc biệt.","The local food is special."],
+["Tôi thích chụp ảnh phong cảnh.","I like taking pictures of landscapes."],
+["Chúng tôi đi cắm trại cuối tuần.","We go camping on weekends."],
+["Tôi muốn khám phá hòn đảo này.","I want to explore this island."],
+["Tôi thường đi leo núi.","I often go hiking."],
+["Thời tiết hôm nay rất đẹp.","The weather is very nice today."],
+["Bãi biển này rất hấp dẫn.","This beach is very attractive."],
+["Tôi thích đi tham quan.","I like to go sightseeing."],
+["Chúng tôi đi bằng tàu hỏa.","We travel by train."],
+["Tôi muốn mua một món quà lưu niệm.","I want to buy a souvenir."]
+];
+// Level 3: câu hỏi, đáp án mẫu A-R-E và bản dịch
+const areData = [
+{q:"Do you like traveling abroad?",a:"I like traveling abroad.",r:"Because I can explore new places.",e:"For example, I can visit famous cities.",v:"Tôi thích đi du lịch nước ngoài vì tôi có thể khám phá những địa điểm mới. Ví dụ, tôi có thể thăm các thành phố nổi tiếng."},
+{q:"Do you like going to the beach?",a:"I like going to the beach.",r:"Because the sea is beautiful.",e:"For example, I can swim and take pictures.",v:"Tôi thích đi biển vì biển rất đẹp. Ví dụ, tôi có thể bơi và chụp ảnh."},
+{q:"How do you like to travel?",a:"I prefer traveling by train.",r:"Because it is comfortable and relaxing.",e:"For example, I can enjoy the landscape.",v:"Tôi thích đi du lịch bằng tàu hỏa vì nó thoải mái và thư giãn. Ví dụ, tôi có thể ngắm phong cảnh."},
+{q:"What do you like doing when traveling?",a:"I like going sightseeing.",r:"Because I enjoy exploring new places.",e:"For example, I can visit historical places.",v:"Tôi thích đi tham quan khi du lịch vì tôi thích khám phá những nơi mới. Ví dụ, tôi có thể thăm các địa điểm lịch sử."},
+{q:"Do you like trying local food?",a:"I like trying local food.",r:"Because it is delicious and special.",e:"For example, I can enjoy local specialties.",v:"Tôi thích thử món ăn địa phương vì chúng ngon và đặc biệt. Ví dụ, tôi có thể thưởng thức các món đặc sản địa phương."}
+];
+// ===================== HẾT PHẦN DỮ LIỆU =====================
+const $ = id => document.getElementById(id);
+const norm = s => s.toLowerCase().trim().replace(/\s+/g," ");
+function speak(text,rate){if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ đọc văn bản.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||1;speechSynthesis.speak(u);}
+function saveProgress(){try{localStorage.setItem("travelEnglishProgress",JSON.stringify({l1Done:l1Done,l2Done:l2Done,l3Done:l3Done}));}catch(e){}}
+let l1Deck=[...vocabData],l1Index=0,l1Score=0,l1Correct=0,l1Attempted=0,l1Locked=false,l1Wrong=[],l1Done=false;
+let l2Index=0,l2Score=0,l2Correct=0,l2Attempted=0,l2Locked=false,l2Wrong=[],l2Done=false,l2Order=[...sentenceData.keys()];
+let l3Index=0,l3Completed=false,l3Done=false;
+function setLevel(n){[1,2,3].forEach(i=>{$("level"+i).classList.toggle("hidden",i!==n);document.querySelector('[data-level="'+i+'"]').classList.toggle("active",i===n);});}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setLevel(Number(b.dataset.level))));
+function updateL1(){ $("l1-count").textContent=Math.min(l1Index+1,l1Deck.length)+"/"+l1Deck.length;$("l1-score").textContent=l1Score;$("l1-accuracy").textContent=(l1Attempted?Math.round(l1Correct/l1Attempted*100):0)+"%";$("l1-bar").style.width=(l1Index/l1Deck.length*100)+"%";}
+function renderL1(){l1Locked=false;$("l1-vn").textContent=l1Deck[l1Index][0];$("l1-input").value="";$("l1-feedback").textContent="";$("l1-feedback").className="feedback";$("l1-check").classList.remove("hidden");$("l1-next").classList.add("hidden");$("l1-hint").disabled=false;$("l1-speak").disabled=false;$("l1-input").classList.remove("hidden");updateL1();$("l1-input").focus();}
+function checkL1(){if(l1Locked)return;const val=$("l1-input").value;if(!val.trim()){$("l1-feedback").textContent="Bạn chưa nhập đáp án. Hãy thử nhé!";$("l1-feedback").className="feedback hint";return;}l1Locked=true;l1Attempted++;const expected=l1Deck[l1Index][1];const ok=norm(val)===norm(expected);if(ok){l1Score++;l1Correct++;$("l1-feedback").textContent="🎉 Chính xác! "+expected;$("l1-feedback").className="feedback correct";speak(expected,1);}else{l1Wrong.push(l1Deck[l1Index]);$("l1-feedback").textContent="Chưa chính xác. Đáp án: "+expected;$("l1-feedback").className="feedback wrong";} $("l1-check").classList.add("hidden");$("l1-next").classList.remove("hidden");$("l1-hint").disabled=true;updateL1();}
+function nextL1(){if(l1Index<l1Deck.length-1){l1Index++;renderL1();}else finishL1();}
+function finishL1(){l1Done=true;saveProgress();$("l1-bar").style.width="100%";$("l1-count").textContent=l1Deck.length+"/"+l1Deck.length;$("l1-status").textContent="Đã hoàn thành";$("l1-input").classList.add("hidden");$("l1-check").classList.add("hidden");$("l1-next").classList.add("hidden");$("l1-feedback").textContent="";let wrong=l1Wrong.length?'<ol class="wrong-list">'+l1Wrong.map(w=>"<li>"+w[0]+" — <b>"+w[1]+"</b></li>").join("")+"</ol>":"<p class=\"correct\">Tuyệt vời! Bạn không có câu sai.</p>";$("l1-summary").classList.remove("hidden");$("l1-summary").innerHTML="<h3>🎉 Hoàn thành Level 1!</h3><p>Điểm: <b>"+l1Score+"/"+l1Deck.length+"</b> · Đúng lần đầu: <b>"+l1Correct+"/"+l1Attempted+"</b> · Tỷ lệ: <b>"+(l1Attempted?Math.round(l1Correct/l1Attempted*100):0)+"%</b></p>"+(l1Wrong.length?"<p>Các từ cần ôn lại:</p>"+wrong:"")+ '<div class="actions"><button class="btn outline" id="retry-l1">Luyện lại câu sai</button><button class="btn" id="go-l2">Chuyển sang Level 2: Câu ngắn →</button></div>';$("retry-l1").addEventListener("click",retryWrongL1);$("go-l2").addEventListener("click",()=>setLevel(2));}
+function retryWrongL1(){if(!l1Wrong.length){alert("Bạn không có câu sai để luyện lại!");return;}l1Deck=[...l1Wrong];l1Index=0;l1Score=0;l1Correct=0;l1Attempted=0;l1Wrong=[];$("l1-summary").classList.add("hidden");$("l1-status").textContent="Ôn tập câu sai";renderL1();}
+$("l1-check").addEventListener("click",checkL1);$("l1-next").addEventListener("click",nextL1);$("l1-hint").addEventListener("click",()=>{const w=l1Deck[l1Index][1];$("l1-feedback").textContent="Gợi ý: "+w.charAt(0).toUpperCase()+" · "+w.length+" ký tự";$("l1-feedback").className="feedback hint";});$("l1-speak").addEventListener("click",()=>speak(l1Deck[l1Index][1],1));$("l1-restart").addEventListener("click",()=>{l1Deck=[...vocabData];l1Index=0;l1Score=0;l1Correct=0;l1Attempted=0;l1Wrong=[];l1Done=false;$("l1-summary").classList.add("hidden");$("l1-status").textContent="Đang luyện tập";renderL1();});$("l1-shuffle").addEventListener("click",()=>{l1Deck=[...vocabData].sort(()=>Math.random()-.5);l1Index=0;l1Score=0;l1Correct=0;l1Attempted=0;l1Wrong=[];$("l1-summary").classList.add("hidden");renderL1();});$("l1-input").addEventListener("keydown",e=>{if(e.key==="Enter"){if(l1Locked)nextL1();else checkL1();}});
+function updateL2(){$("l2-count").textContent=Math.min(l2Index+1,sentenceData.length)+"/"+sentenceData.length;$("l2-score").textContent=l2Score;$("l2-accuracy").textContent=(l2Attempted?Math.round(l2Correct/l2Attempted*100):0)+"%";$("l2-bar").style.width=(l2Index/sentenceData.length*100)+"%";}
+function currentSentence(){return sentenceData[l2Order[l2Index]];}
+function renderL2(){l2Locked=false;$("l2-vn").textContent=currentSentence()[0];$("l2-input").value="";$("l2-feedback").textContent="";$("l2-feedback").className="feedback";$("l2-check").classList.remove("hidden");$("l2-next").classList.add("hidden");$("l2-hint").disabled=false;$("l2-input").classList.remove("hidden");updateL2();$("l2-input").focus();}
+function checkL2(){if(l2Locked)return;const val=$("l2-input").value;if(!val.trim()){$("l2-feedback").textContent="Bạn chưa nhập câu trả lời."; $("l2-feedback").className="feedback hint";return;}l2Locked=true;l2Attempted++;const expected=currentSentence()[1].replace(/[.!?]+$/,"");const clean=val.trim().replace(/[.!?]+$/,"");const ok=norm(clean)===norm(expected);if(ok){l2Score++;l2Correct++;$("l2-feedback").textContent="Chính xác! Câu mẫu: "+currentSentence()[1];$("l2-feedback").className="feedback correct";}else{l2Wrong.push(currentSentence());$("l2-feedback").textContent="Câu mẫu: "+currentSentence()[1];$("l2-feedback").className="feedback wrong";}const audio=document.createElement("button");audio.className="btn light";audio.textContent="🔊 Nghe câu mẫu";audio.addEventListener("click",()=>speak(currentSentence()[1],1));$("l2-feedback").appendChild(document.createElement("br"));$("l2-feedback").appendChild(audio);$("l2-check").classList.add("hidden");$("l2-next").classList.remove("hidden");$("l2-hint").disabled=true;updateL2();}
+function nextL2(){if(l2Index<sentenceData.length-1){l2Index++;renderL2();}else finishL2();}
+function finishL2(){$("l2-bar").style.width="100%";$("l2-count").textContent=sentenceData.length+"/"+sentenceData.length;$("l2-input").classList.add("hidden");$("l2-check").classList.add("hidden");$("l2-next").classList.add("hidden");$("l2-summary").classList.remove("hidden");$("l2-summary").innerHTML="<h3>🎉 Hoàn thành Level 2!</h3><p>Điểm: <b>"+l2Score+"/"+sentenceData.length+"</b> · Đúng lần đầu: <b>"+l2Correct+"/"+l2Attempted+"</b> · Tỷ lệ: <b>"+(l2Attempted?Math.round(l2Correct/l2Attempted*100):0)+"%</b></p>"+(l2Wrong.length?"<p>Câu cần luyện lại:</p><ol class=\"wrong-list\">"+l2Wrong.map(w=>"<li>"+w[0]+" — <b>"+w[1]+"</b></li>").join("")+"</ol>":"<p class=\"correct\">Bạn đã làm rất tốt!</p>")+'<div class="actions"><button class="btn outline" id="retry-l2">Làm lại Level 2</button><button class="btn" id="go-l3">Chuyển sang Level 3: Giao tiếp A-R-E →</button></div>';$("retry-l2").addEventListener("click",restartL2);$("go-l3").addEventListener("click",()=>setLevel(3));l2Done=true;saveProgress();}
+function restartL2(){l2Index=0;l2Score=0;l2Correct=0;l2Attempted=0;l2Wrong=[];l2Done=false;$("l2-summary").classList.add("hidden");renderL2();}
+$("l2-check").addEventListener("click",checkL2);$("l2-next").addEventListener("click",nextL2);$("l2-hint").addEventListener("click",()=>{const first=currentSentence()[1].replace(/[.!?]+$/,"").split(" ").slice(0,2).join(" ");$("l2-feedback").textContent="Gợi ý: "+first+" ...";$("l2-feedback").className="feedback hint";});$("l2-input").addEventListener("keydown",e=>{if(e.key==="Enter"){if(l2Locked)nextL2();else checkL2();}});
+function renderL3(){$("l3-question").textContent=areData[l3Index].q;$("l3-count").textContent="Câu hỏi "+(l3Index+1)+"/"+areData.length;$("l3-bar").style.width=(l3Index/areData.length*100)+"%";$("are-answer").value="";$("are-reason").value="";$("are-example").value="";$("l3-result").classList.add("hidden");$("l3-next").disabled=true;$("l3-finish").disabled=false;}
+function finishL3(){const item=areData[l3Index];const user=[$("are-answer").value.trim(),$("are-reason").value.trim(),$("are-example").value.trim()];if(user.some(x=>!x)){alert("Hãy hoàn thành cả 3 phần Answer, Reason và Example nhé.");return;}const sample=[item.a,item.r,item.e].join(" ");$("l3-result").classList.remove("hidden");$("l3-result").innerHTML="<h3>Đoạn trả lời của bạn</h3><p>"+user.map(escapeHTML).join(" ")+"</p><hr><h3>Đáp án mẫu A-R-E</h3><p><b>Answer:</b> "+item.a+"</p><p><b>Reason:</b> "+item.r+"</p><p><b>Example:</b> "+item.e+"</p><div class=\"sample\"><b>Full answer</b><p>"+sample+"</p><b>Nghĩa tiếng Việt</b><p>"+item.v+"</p><div class=\"actions\"><button class=\"btn light\" id=\"speak-normal\">🔊 Nghe 1.0x</button><button class=\"btn outline\" id=\"speak-slow\">🐢 Nghe chậm 0.75x</button></div></div>";$("speak-normal").addEventListener("click",()=>speak(sample,1));$("speak-slow").addEventListener("click",()=>speak(sample,.75));$("l3-finish").disabled=true;$("l3-next").disabled=false;}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("l3-finish").addEventListener("click",finishL3);$("l3-next").addEventListener("click",()=>{if(l3Index<areData.length-1){l3Index++;renderL3();}else{$("l3-bar").style.width="100%";$("l3-count").textContent="5/5 · Hoàn thành";$("l3-result").innerHTML+="<h3 class=\"correct\">🎉 Bạn đã hoàn thành chủ đề Travel!</h3>";l3Done=true;saveProgress();$("l3-next").disabled=true;}});
+function loadProgress(){try{const p=JSON.parse(localStorage.getItem("travelEnglishProgress")||"{}");l1Done=!!p.l1Done;l2Done=!!p.l2Done;l3Done=!!p.l3Done;}catch(e){}}
+loadProgress();renderL1();renderL2();renderL3();
+</script>
+</body>
+</html>
