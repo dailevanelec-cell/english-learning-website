@@ -270,8 +270,15 @@ function suggestAREGrammar(raw){
 
 function updateAREGrammar(id){
  const map={areA:"areAGrammar",areR:"areRGrammar",areE:"areEGrammar"},out=$(map[id]);if(!out)return;
- const raw=$(id).value.trim();if(!raw){out.textContent="Gợi ý ngữ pháp sẽ hiển thị tại đây.";out.className="grammar-note";return}
+ const raw=$(id).value.trim();if(!raw){out.textContent="Gợi ý ngữ pháp sẽ hiển thị tại đây.";out.className="grammar-note";out.dataset.needsFix="0";return}
  const fixed=suggestAREGrammar(raw);
+ const words=raw.match(/[A-Za-z']+/g)||[];
+ const unclear=words.some(w=>w.length>=2&&!/[aeiouy]/i.test(w));
+ const tooShort=words.length<(id==="areE"?3:2);
+ if(unclear||tooShort){
+  out.textContent=unclear?"Câu chưa rõ nghĩa hoặc có từ không hợp lệ. Hãy viết lại thành câu tiếng Anh hoàn chỉnh.":"Câu còn quá ngắn. Hãy viết thành một câu đầy đủ, rõ ý.";
+  out.className="grammar-note has-suggestion";out.dataset.needsFix="1";return;
+ }
  if(fixed!==raw){out.textContent="Gợi ý chỉnh sửa: "+fixed;out.className="grammar-note has-suggestion";out.dataset.needsFix="1"}
  else{out.textContent="✓ Câu trả lời đã đạt các kiểm tra ngữ pháp cơ bản.";out.className="grammar-note is-clean";out.dataset.needsFix="0"}
 }
