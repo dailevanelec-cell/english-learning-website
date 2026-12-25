@@ -151,7 +151,7 @@ const $=id=>document.getElementById(id),KEY="travelQuestPlayer_v2";
 const clean=s=>String(s||"").toLowerCase().trim().replace(/[.!?。！？]+$/g,"").replace(/\s+/g," ");
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let profile=null,players=[],activeLevel=1,session=null,toastTimer=null,activeTopic="travel";
-const PLAYERS_KEY="travelQuestPlayers_v1";
+const PLAYERS_KEY="travelQuestPlayers_v2";
 // Để trống để dùng Supabase khi đăng nhập hoặc localStorage khi chưa đăng nhập.
 // Nếu dùng Google Apps Script, dán URL Web App tại đây. API cần GET trả mảng người chơi
 // (hoặc {players:[...]}) và POST nhận JSON playerData. Firebase cần endpoint REST tương thích.
