@@ -240,6 +240,6 @@ window.closeQuestAuth=()=>closeAuth();["playerEmail","playerPassword"].forEach(i
 [["l1Input",1],["l2Input",2]].forEach(([id,n])=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&!session.locked)checkAnswer()}));
 window.addEventListener("pagehide",()=>{if(profile){profile.lastSession={level:activeLevel,remaining:session?session.queue.length+(session.current===null?0:1):0,score:session?session.score:0,at:Date.now()};save();if(cloudUser)saveCloud()}});
 window.addEventListener("resize",()=>{const c=$("confetti");c.width=innerWidth;c.height=innerHeight});
-players=loadPlayers();profile=null;setTopicData("travel");restoreCloudSession();
+players=loadPlayers();profile=null;session=null;cloudUser=null;setTopicData("travel");showWelcome();
 </script>
 </body></html>
