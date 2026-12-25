@@ -249,21 +249,21 @@ async function loadLeaderboardData(){if(ONLINE_DB_URL.trim()){const response=awa
 async function savePlayerScoreToOnline(playerData){const item=normalizeLeaderboardPlayer(playerData);if(ONLINE_DB_URL.trim()){const response=await fetch(ONLINE_DB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(playerData)});if(!response.ok)throw new Error("Không lưu được điểm lên API: "+response.status);return true}if(cloudUser){const payload={user_id:cloudUser.id,display_name:item.display_name,total_score:item.total_score,total_stars:item.total_stars,current_level:item.current_level,completed_levels:item.completed_levels,game_state:safeProfile(),updated_at:new Date().toISOString()};const {error}=await sb.from("game_accounts").upsert(payload,{onConflict:"user_id"});if(error)throw error;return true}players=loadPlayers();const idx=players.findIndex(p=>(p.id||p.user_id)===item.user_id||(p.name||p.display_name)===item.display_name);if(idx>=0)players[idx]={...players[idx],...playerData};else players.push({...playerData});savePlayers();return true}
 
 function suggestAREGrammar(raw){
- let text=String(raw||"").replace(/\\s+/g," ").trim();if(!text)return "";
+ let text=String(raw||"").replace(/\s+/g," ").trim();if(!text)return "";
  let fixed=text;
- fixed=fixed.replace(/\\bi\\b/g,"I")
-  .replace(/\\bI is\\b/gi,"I am").replace(/\\bI are\\b/gi,"I am")
-  .replace(/\\bI has\\b/gi,"I have").replace(/\\bI have went\\b/gi,"I have gone")
-  .replace(/\\bI am agree\\b/gi,"I agree").replace(/\\bI very like\\b/gi,"I really like")
-  .replace(/\\bI can to\\b/gi,"I can").replace(/\\bI don't likes\\b/gi,"I don't like")
-  .replace(/\\b(he|she|it) are\\b/gi,"$1 is").replace(/\\b(he|she|it) have\\b/gi,"$1 has")
-  .replace(/\\b(he|she|it) go\\b/gi,"$1 goes").replace(/\\b(he|she|it) like\\b/gi,"$1 likes")
-  .replace(/\\b(he|she|it) don't\\b/gi,"$1 doesn't")
-  .replace(/\\bdoesn't likes\\b/gi,"doesn't like").replace(/\\bdidn't went\\b/gi,"didn't go")
-  .replace(/\\bmore better\\b/gi,"better").replace(/\\bvery much like\\b/gi,"like very much");
+ fixed=fixed.replace(/\bi\b/g,"I")
+  .replace(/\bI is\b/gi,"I am").replace(/\bI are\b/gi,"I am")
+  .replace(/\bI has\b/gi,"I have").replace(/\bI have went\b/gi,"I have gone")
+  .replace(/\bI am agree\b/gi,"I agree").replace(/\bI very like\b/gi,"I really like")
+  .replace(/\bI can to\b/gi,"I can").replace(/\bI don't likes\b/gi,"I don't like")
+  .replace(/\b(he|she|it) are\b/gi,"$1 is").replace(/\b(he|she|it) have\b/gi,"$1 has")
+  .replace(/\b(he|she|it) go\b/gi,"$1 goes").replace(/\b(he|she|it) like\b/gi,"$1 likes")
+  .replace(/\b(he|she|it) don't\b/gi,"$1 doesn't")
+  .replace(/\bdoesn't likes\b/gi,"doesn't like").replace(/\bdidn't went\b/gi,"didn't go")
+  .replace(/\bmore better\b/gi,"better").replace(/\bvery much like\b/gi,"like very much");
  fixed=fixed.replace(/^([a-z])/,(m)=>m.toUpperCase())
-  .replace(/\\s+([,.!?])/g,"$1").replace(/([,.!?])(?=\\S)/g,"$1 ")
-  .replace(/\\s{2,}/g," ").trim();
+  .replace(/\s+([,.!?])/g,"$1").replace(/([,.!?])(?=\S)/g,"$1 ")
+  .replace(/\s{2,}/g," ").trim();
  if(fixed&&!/[.!?]$/.test(fixed))fixed+=".";
  return fixed;
 }
