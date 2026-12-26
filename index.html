@@ -5,6 +5,35 @@
 <title>English Learning Quest</title>
 <style>
 :root{--teal:#0f9b91;--deep:#08766f;--cyan:#22c6d1;--gold:#f5a623;--orange:#e58b22;--ink:#17343b;--muted:#6c8187;--line:#dce9eb;--paper:#fff;--bg:#f1f8f8;--green:#18834b;--red:#c94343;--shadow:0 18px 50px #0c55500f}
+/* Light/Dark theme: preference is isolated from learning data. */
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--teal:#2dd4bf;--deep:#5eead4;--cyan:#67e8f9;--gold:#fbbf24;--orange:#fb923c;--ink:#e2e8f0;--muted:#a8b8c8;--line:#334155;--paper:#1e293b;--bg:#0f172a;--green:#4ade80;--red:#f87171;--shadow:0 18px 50px #02061766}
+:root[data-theme="dark"] body{background:radial-gradient(circle at 10% 0,#134e4a 0,transparent 34%),linear-gradient(145deg,#0f172a,#111c30);color:var(--ink)}
+:root[data-theme="dark"] .brand,:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .welcome h1,:root[data-theme="dark"] .all-topics-heading h1,:root[data-theme="dark"] .topic-card-title,:root[data-theme="dark"] .metric strong,:root[data-theme="dark"] .lesson-topic-title,:root[data-theme="dark"] h2,:root[data-theme="dark"] .mini-game-card b{color:var(--deep)}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .profilebar,:root[data-theme="dark"] .lesson-nav,:root[data-theme="dark"] .mini-game-panel,:root[data-theme="dark"] .mini-game-head,:root[data-theme="dark"] .mini-game-stat,:root[data-theme="dark"] .modal,:root[data-theme="dark"] .topic-card,:root[data-theme="dark"] .mini-game-card{background:#1e293b!important;color:var(--ink);border-color:#334155}
+:root[data-theme="dark"] .topic-card[data-topic-card],:root[data-theme="dark"] .topic-tab[data-topic]{background:#243449!important;color:#dbeafe;border-color:#3b6472}
+:root[data-theme="dark"] .topic-tab.active,:root[data-theme="dark"] .tab.active,:root[data-theme="dark"] .mini-game-level-tab.active{background:#0f766e!important;color:#fff!important}
+:root[data-theme="dark"] .tab,:root[data-theme="dark"] .topic-tab,:root[data-theme="dark"] .mini-game-level-tab,:root[data-theme="dark"] .mini-game-back,:root[data-theme="dark"] .lesson-back,:root[data-theme="dark"] .btn.line,:root[data-theme="dark"] .tiny{background:#26364b!important;color:#d9f7f2!important;border-color:#496174}
+:root[data-theme="dark"] .btn.soft,:root[data-theme="dark"] .status-pill{background:#164e4a!important;color:#99f6e4!important}
+:root[data-theme="dark"] .btn.orange,:root[data-theme="dark"] .mini-game-launch{background:#593d19!important;color:#fde68a!important}
+:root[data-theme="dark"] .btn.gold{background:#fbbf24!important;color:#422006!important}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select,:root[data-theme="dark"] .answer,:root[data-theme="dark"] .name-input,:root[data-theme="dark"] .mini-game-input{background:#0f172a!important;color:#e2e8f0!important;border-color:#475569!important}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#94a3b8}
+:root[data-theme="dark"] .stats .stat,:root[data-theme="dark"] .mini-game-question,:root[data-theme="dark"] .mini-game-built,:root[data-theme="dark"] .mini-game-word,:root[data-theme="dark"] .mini-game-option,:root[data-theme="dark"] .mini-game-tile,:root[data-theme="dark"] .mini-memory-card,:root[data-theme="dark"] .mini-dialogue,:root[data-theme="dark"] .mini-game-result,:root[data-theme="dark"] .model{background:#26364b!important;color:#e2e8f0!important;border-color:#475569}
+:root[data-theme="dark"] .mini-game-arena{background:linear-gradient(145deg,#14283a,#172d32 55%,#2b263b)!important}
+:root[data-theme="dark"] .mini-game-head p,:root[data-theme="dark"] .mini-game-card small,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .welcome p,:root[data-theme="dark"] .all-topics-heading p,:root[data-theme="dark"] .topic-card-levels,:root[data-theme="dark"] .topic-card-progress{color:#b7c7d8}
+:root[data-theme="dark"] .overlay{background:#020617c9}
+:root[data-theme="dark"] #modalContent [style*="background"]{background:#26364b!important;color:#e2e8f0!important;border-color:#475569!important}
+:root[data-theme="dark"] #modalContent [style*="color:#"],:root[data-theme="dark"] #modalContent [style*="color: #"]{color:#e2e8f0!important}
+:root[data-theme="dark"] .level-celebration,:root[data-theme="dark"] .mini-level-celebration,:root[data-theme="dark"] .mini-game-result{background:linear-gradient(135deg,#26364b,#29354a)!important;color:#f8fafc!important;border-color:#8b6b36}
+:root[data-theme="dark"] .grammar-note.has-suggestion{color:#fbbf24}:root[data-theme="dark"] .grammar-note.is-clean{color:#4ade80}
+:root[data-theme="dark"] .mini-game-feedback,:root[data-theme="dark"] .feedback,:root[data-theme="dark"] .result{color:var(--ink)}
+:root[data-theme="dark"] .leaderboard{color:var(--ink)}:root[data-theme="dark"] .leaderboard th{background:#26364b;color:#99f6e4}:root[data-theme="dark"] .leaderboard td{border-color:#475569}
+:root[data-theme="dark"] .login-divider{color:#94a3b8}
+.theme-toggle{width:38px;height:38px;min-width:38px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;background:#fff;border:1px solid var(--line);color:var(--deep);box-shadow:0 3px 10px #0c555012}
+:root[data-theme="dark"] .theme-toggle{background:#26364b;color:#fde68a;border-color:#496174}
+@media(max-width:600px){.top{align-items:flex-start}.top-actions{gap:5px;flex-wrap:wrap;justify-content:flex-end}.theme-toggle{width:35px;height:35px;min-width:35px}}
+
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#d9f7f2 0,transparent 34%),linear-gradient(145deg,#f3fbfb,#f5f7fc);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}.hidden{display:none!important}
 .wrap{max-width:1050px;margin:auto;padding:22px 17px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:.06em;color:var(--deep)}.top-actions{display:flex;gap:8px;align-items:center}.tiny{border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:11px;padding:9px 12px;font-weight:750}.hero{text-align:center;padding:12px 0 18px}.hero .plane{font-size:35px}.hero h1{font-size:clamp(29px,5vw,43px);margin:5px 0;color:var(--deep)}.hero p{margin:0;color:var(--muted)}
 .panel{background:var(--paper);border:1px solid #e2eeee;border-radius:25px;padding:clamp(19px,4vw,34px);box-shadow:var(--shadow)}.welcome{max-width:590px;margin:7vh auto;text-align:center;position:relative;z-index:2}.welcome button,.welcome input{position:relative;z-index:3;pointer-events:auto}.welcome-icon{font-size:54px}.welcome h1{margin:8px 0;color:var(--deep)}.welcome p{color:var(--muted);line-height:1.6}.name-input{width:100%;border:2px solid var(--line);border-radius:14px;padding:15px 16px;text-align:center;font-size:18px;outline:0;margin:14px 0}.name-input:focus,.answer:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f9b9118}
@@ -64,7 +93,7 @@
 <body>
 <canvas id="confetti"></canvas><audio id="questAudio" preload="auto"></audio>
 <div class="wrap">
-<header class="top"><div class="brand">✈ ENGLISH LEARNING QUEST</div><div class="top-actions"><button type="button" class="tiny header-action" id="profileBtn" aria-label="Hồ sơ" onclick="showProfile()"><span class="header-icon">👤</span><span class="header-label">Hồ sơ</span></button><button type="button" class="tiny header-action" id="breakBtn" aria-label="Tạm nghỉ" onclick="pauseSummary()"><span class="header-icon">⏸️</span><span class="header-label">Tạm nghỉ</span></button><button class="tiny header-action" id="leaderboardBtn" aria-label="Bảng xếp hạng"><span class="header-icon">🏆</span><span class="header-label">Bảng xếp hạng</span></button><button type="button" class="tiny header-action" id="returnWelcomeBtn" aria-label="Về màn hình chính" title="Về màn hình chính" onclick="returnToWelcome()"><span class="header-icon">🏠</span><span class="header-label">Màn hình chính</span></button></div></header>
+<header class="top"><div class="brand">✈ ENGLISH LEARNING QUEST</div><div class="top-actions"><button type="button" class="tiny header-action" id="profileBtn" aria-label="Hồ sơ" onclick="showProfile()"><span class="header-icon">👤</span><span class="header-label">Hồ sơ</span></button><button type="button" class="tiny header-action" id="breakBtn" aria-label="Tạm nghỉ" onclick="pauseSummary()"><span class="header-icon">⏸️</span><span class="header-label">Tạm nghỉ</span></button><button class="tiny header-action" id="leaderboardBtn" aria-label="Bảng xếp hạng"><span class="header-icon">🏆</span><span class="header-label">Bảng xếp hạng</span></button><button type="button" class="tiny theme-toggle" id="themeToggle" title="Chuyển sang chế độ tối" aria-label="Chuyển sang chế độ tối">🌙</button><button type="button" class="tiny header-action" id="returnWelcomeBtn" aria-label="Về màn hình chính" title="Về màn hình chính" onclick="returnToWelcome()"><span class="header-icon">🏠</span><span class="header-label">Màn hình chính</span></button></div></header>
 <section class="hero"><div class="plane" id="topicAvatar">🌍 ✈️ 🧭</div><h1>English Learning Quest</h1><p>Learn · Practice · Explore · Earn rewards</p></section>
 <section id="welcome" class="panel welcome">
 <div class="welcome-icon">🎒</div><h1>Chào mừng bạn đến với English Learning Quest!</h1><p>Chọn một chủ đề yêu thích, chinh phục thử thách qua từng cấp độ, tích lũy sao và mở khóa những phần thưởng thú vị. Bắt đầu hành trình học tiếng Anh theo cách vui hơn mỗi ngày nhé!</p>
@@ -418,5 +447,21 @@ window.closeQuestAuth=()=>closeAuth();["playerEmail","playerPassword"].forEach(i
 window.addEventListener("pagehide",()=>{if(profile){profile.lastSession={level:activeLevel,remaining:session?session.queue.length+(session.current===null?0:1):0,score:session?session.score:0,at:Date.now()};save();if(cloudUser)saveCloud()}});
 window.addEventListener("resize",()=>{const c=$("confetti");c.width=innerWidth;c.height=innerHeight});
 players=loadPlayers();profile=null;session=null;cloudUser=null;setTopicData("travel");showWelcome();window.startMiniGame=startMiniGame;window.showMiniGameArena=showMiniGameArena;window.returnFromMiniGame=returnFromMiniGame;window.miniGamePick=miniGamePick;window.miniGameGuess=miniGameGuess;window.miniGameNext=miniGameNext;window.miniGameAddWord=miniGameAddWord;window.miniGameRemoveWord=miniGameRemoveWord;window.miniGameResetSentence=miniGameResetSentence;window.miniGameCheckSentence=miniGameCheckSentence;window.finishMiniGame=finishMiniGame;window.filterMiniGames=filterMiniGames;window.miniMemoryFlip=miniMemoryFlip;window.miniSpeedAnswer=miniSpeedAnswer;window.miniConversationAnswer=miniConversationAnswer;window.miniGameScramblePick=miniGameScramblePick;window.miniGameScrambleRemove=miniGameScrambleRemove;window.miniGameScrambleReset=miniGameScrambleReset;window.miniGameScrambleCheck=miniGameScrambleCheck;window.miniGameMissingCheck=miniGameMissingCheck;window.miniGameTrueFalse=miniGameTrueFalse;window.miniGameSpeakCurrent=miniGameSpeakCurrent;window.miniGameListenPick=miniGameListenPick;
+
+/* Theme preference uses its own key; never touches learner progress or accounts. */
+function applyQuestTheme(theme){
+ const selected=theme==="dark"?"dark":"light";
+ document.documentElement.dataset.theme=selected;
+ const toggle=document.getElementById("themeToggle");
+ if(toggle){const dark=selected==="dark";toggle.textContent=dark?"☀️":"🌙";toggle.title=dark?"Chuyển sang chế độ sáng":"Chuyển sang chế độ tối";toggle.setAttribute("aria-label",toggle.title);toggle.setAttribute("aria-pressed",String(dark));}
+}
+function initQuestTheme(){
+ let saved="light";
+ try{saved=localStorage.getItem("elq_theme")==="dark"?"dark":"light";}catch(e){}
+ applyQuestTheme(saved);
+ const toggle=document.getElementById("themeToggle");
+ if(toggle)toggle.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";applyQuestTheme(next);try{localStorage.setItem("elq_theme",next);}catch(e){}});
+}
+initQuestTheme();
 </script>
 </body></html>
