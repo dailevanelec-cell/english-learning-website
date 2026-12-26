@@ -301,7 +301,7 @@ function finishMiniGame(){const g=miniGameState;if(!g||g.finished)return;g.finis
 
 function prepareScrambleGame(){const g=miniGameState;const word=travelVocabData[g.queue[g.index]][0].toUpperCase().replace(/[^A-Z]/g,"");g.tokens=shuffle(word.split("").map((letter,id)=>({letter,used:false,id})));g.built=[];g.feedback="";g.answered=false}
 function miniGameScramblePick(i){const g=miniGameState;if(!g||g.answered||g.tokens[i].used)return;g.tokens[i].used=true;g.built.push(g.tokens[i].letter);renderMiniGame()}
-function miniGameScrambleRemove(i){const g=miniGameState;if(!g||g.answered)return;const letter=g.built.splice(i,1)[0];const token=g.tokens.find(t=>t.letter===letter&&!t.used);if(token)token.used=true===false;renderMiniGame()}
+function miniGameScrambleRemove(i){const g=miniGameState;if(!g||g.answered)return;const letter=g.built.splice(i,1)[0];const token=g.tokens.find(t=>t.letter===letter&&t.used);if(token)token.used=false;renderMiniGame()}
 function miniGameScrambleReset(){const g=miniGameState;if(!g)return;g.built=[];g.tokens.forEach(t=>t.used=false);g.feedback="";renderMiniGame()}
 function miniGameScrambleCheck(){const g=miniGameState;if(!g||g.answered)return;const answer=travelVocabData[g.queue[g.index]][0].toUpperCase().replace(/[^A-Z]/g,"");if(g.built.join("")===answer){g.score+=10;g.correct++;g.answered=true;g.feedback="🎉 Chính xác! +10 điểm."}else{g.wrong++;g.feedback="Chưa đúng thứ tự chữ cái. Thử lại nhé."}renderMiniGame()}
 function gMissingReset(){miniGameState.typed="";miniGameState.feedback="";miniGameState.answered=false}
