@@ -26,6 +26,11 @@
 :root[data-theme="dark"] #modalContent [style*="background"]{background:#26364b!important;color:#e2e8f0!important;border-color:#475569!important}
 :root[data-theme="dark"] #modalContent [style*="color:#"],:root[data-theme="dark"] #modalContent [style*="color: #"]{color:#e2e8f0!important}
 :root[data-theme="dark"] .level-celebration,:root[data-theme="dark"] .mini-level-celebration,:root[data-theme="dark"] .mini-game-result{background:linear-gradient(135deg,#26364b,#29354a)!important;color:#f8fafc!important;border-color:#8b6b36}
+/* Dark mode: keep lesson-completion messages readable on the light summary panel. */
+:root[data-theme="dark"] .summary>p{color:#243447!important}
+:root[data-theme="dark"] .summary>p .muted{color:#475569!important}
+:root[data-theme="dark"] .summary .level-celebration p{color:#e2e8f0!important}
+:root[data-theme="dark"] .summary .level-celebration h3{color:#5eead4!important}
 :root[data-theme="dark"] .grammar-note.has-suggestion{color:#fbbf24}:root[data-theme="dark"] .grammar-note.is-clean{color:#4ade80}
 :root[data-theme="dark"] .mini-game-feedback,:root[data-theme="dark"] .feedback,:root[data-theme="dark"] .result{color:var(--ink)}
 :root[data-theme="dark"] .leaderboard{color:var(--ink)}:root[data-theme="dark"] .leaderboard th{background:#26364b;color:#99f6e4}:root[data-theme="dark"] .leaderboard td{border-color:#475569}
