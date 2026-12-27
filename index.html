@@ -542,6 +542,68 @@
   color:#ffffff!important;
 }
 
+/* Mobile-first learning layout: comfortable reading, tapping and typing */
+@media(max-width:650px){
+  html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{min-width:320px}
+  .wrap{width:100%;max-width:100%;padding:12px 10px 28px;margin:0 auto}
+  .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0 10px}
+  .brand{font-size:12px;line-height:1.35;white-space:nowrap}
+  .top-actions{display:flex;align-items:center;justify-content:flex-start;gap:6px;max-width:100%;width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;padding:3px 1px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .top-actions>*{flex:0 0 auto}
+  .top-actions button{min-height:42px}
+  .header-action,.theme-toggle{min-width:42px;min-height:42px;padding:9px 11px}
+  .header-label{display:none}
+  .panel,.card,.lesson-panel,.mini-game-panel{padding:14px 12px;border-radius:17px}
+  .hero{padding:20px 12px;border-radius:18px}
+  .hero h1,.welcome h1{font-size:clamp(25px,7vw,34px);line-height:1.2}
+  .hero p,.welcome p{font-size:14px;line-height:1.6}
+  .profilebar{padding:10px 12px;gap:8px;flex-wrap:wrap}
+  .topic-grid{grid-template-columns:1fr;gap:12px}
+  .topic-card{min-height:0;padding:18px}
+  .level-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .level-tabs .tab{min-width:0;padding:11px 5px;font-size:12px;line-height:1.35}
+  .level-tabs .tab small{font-size:10px;white-space:normal}
+  .stats,.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat,.summary-grid>div{min-width:0;padding:10px 5px;font-size:12px}
+  .lesson-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px}
+  .lesson-topic-title{font-size:14px;line-height:1.35}
+  .prompt{padding:20px 12px!important;border-radius:16px!important}
+  .prompt h2,.prompt h3{font-size:clamp(21px,6vw,28px)!important;line-height:1.35!important}
+  .are-grid{grid-template-columns:1fr!important;gap:10px!important}
+  .are-grid .are-box{padding:12px!important;min-width:0}
+  .are-grid textarea,.are-box textarea{width:100%;min-height:88px;font-size:16px!important;line-height:1.55}
+  #l3Model{padding:12px!important}
+  #l3Model p{font-size:15px!important;line-height:1.75!important;overflow-wrap:anywhere}
+  .are-model-part,.are-model-paragraph,.are-model-translation{padding:12px!important;overflow-wrap:anywhere}
+  button,.btn,.tab,.topic-card{touch-action:manipulation}
+  button,.btn{min-height:42px}
+  input,textarea,select{font-size:16px!important;max-width:100%}
+  .button-row,.actions,.controls{display:flex;flex-wrap:wrap;gap:8px}
+  .button-row button,.actions button,.controls button{flex:1 1 auto}
+  .mini-game-grid{grid-template-columns:1fr}
+  .mini-memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mini-game-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-overlay{padding:8px;align-items:flex-start}
+  .guide-card{width:100%;max-height:calc(100dvh - 16px);padding:16px;border-radius:17px;margin:auto 0}
+  .guide-grid{grid-template-columns:1fr}
+  .guide-card h2{font-size:20px;line-height:1.3}
+  .guide-item p,.guide-check{font-size:14px;line-height:1.55}
+  .modal{width:min(100%,560px);max-width:100%;max-height:calc(100dvh - 20px);overflow:auto}
+  .leaderboard-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .leaderboard{min-width:460px}
+}
+@media(max-width:390px){
+  .wrap{padding-left:8px;padding-right:8px}
+  .brand{font-size:11px}
+  .top-actions{gap:4px}
+  .header-action,.theme-toggle{min-width:39px;min-height:39px;padding:8px}
+  .level-tabs .tab{font-size:11px;padding:9px 3px}
+  .stats,.summary-grid{gap:4px}
+  .stat,.summary-grid>div{font-size:11px;padding:8px 3px}
+  .are-grid .are-box{padding:10px!important}
+}
+
 </style>
 </head>
 <body>
@@ -947,6 +1009,7 @@ function applyQuestTheme(theme){
  if(toggle){const dark=selected==="dark";toggle.textContent=dark?"☀️":"🌙";toggle.title=dark?"Chuyển sang chế độ sáng":"Chuyển sang chế độ tối";toggle.setAttribute("aria-label",toggle.title);toggle.setAttribute("aria-pressed",String(dark));}
 }
 function initQuestTheme(){
+ // New visitors always start in light mode; only an explicit saved player choice enables dark mode.
  let saved="light";
  try{saved=localStorage.getItem("elq_theme")==="dark"?"dark":"light";}catch(e){}
  applyQuestTheme(saved);
