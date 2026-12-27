@@ -105,12 +105,75 @@
 .guide-check input{width:17px;height:17px;accent-color:var(--teal,#0f9b91)}
 .guide-actions{display:flex;justify-content:flex-end;gap:9px}
 @media(max-width:560px){.guide-card{padding:18px}.guide-grid{grid-template-columns:1fr}.guide-card h2{font-size:21px}}
+
+/* Dark theme readability pass: enforce contrast across learning cards, guide, and controls. */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .wrap{color:#edf4ff}
+:root[data-theme="dark"] .hero p,
+:root[data-theme="dark"] .welcome p,
+:root[data-theme="dark"] .guide-intro,
+:root[data-theme="dark"] .guide-item p,
+:root[data-theme="dark"] .guide-check,
+:root[data-theme="dark"] .footer,
+:root[data-theme="dark"] .muted,
+:root[data-theme="dark"] .topic-card-levels,
+:root[data-theme="dark"] .topic-card-progress,
+:root[data-theme="dark"] .mini-game-head p,
+:root[data-theme="dark"] .mini-game-card small,
+:root[data-theme="dark"] .lesson-subtitle,
+:root[data-theme="dark"] .question-hint{color:#cbd8e8!important}
+:root[data-theme="dark"] .guide-card,
+:root[data-theme="dark"] .guide-item{background:#172638!important;color:#edf4ff!important;border-color:#40556d!important}
+:root[data-theme="dark"] .guide-card h2,
+:root[data-theme="dark"] .guide-item b{color:#5eead4!important}
+:root[data-theme="dark"] .guide-info-icon{background:#164e4a!important;color:#99f6e4!important;border-color:#2dd4bf!important}
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .lesson-panel,
+:root[data-theme="dark"] .question-card,
+:root[data-theme="dark"] .level-card,
+:root[data-theme="dark"] .stats .stat,
+:root[data-theme="dark"] .mini-game-panel{color:#edf4ff!important}
+:root[data-theme="dark"] .question-card,
+:root[data-theme="dark"] .translation-card,
+:root[data-theme="dark"] .sentence-card,
+:root[data-theme="dark"] .mini-game-question{background:#20364b!important;color:#f1f7ff!important;border-color:#45627b!important}
+:root[data-theme="dark"] .question-card *,
+:root[data-theme="dark"] .translation-card *,
+:root[data-theme="dark"] .sentence-card *,
+:root[data-theme="dark"] .mini-game-question *{color:inherit}
+:root[data-theme="dark"] .answer,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select{background:#101d2e!important;color:#f1f7ff!important;border-color:#526b83!important}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#a9bbce!important;opacity:1}
+:root[data-theme="dark"] .btn.line,
+:root[data-theme="dark"] .tiny,
+:root[data-theme="dark"] .header-action{background:#26384d!important;color:#eaf4ff!important;border-color:#526b83!important}
+:root[data-theme="dark"] .btn.soft{background:#164e4a!important;color:#baf7eb!important}
+:root[data-theme="dark"] .btn.orange,
+:root[data-theme="dark"] .mini-game-launch{background:#60451f!important;color:#ffe3a3!important}
+:root[data-theme="dark"] .stats .stat,
+:root[data-theme="dark"] .metric,
+:root[data-theme="dark"] .mini-game-stat{color:#edf4ff!important}
+:root[data-theme="dark"] .mini-game-stat{background:#22364a!important;border-color:#49637a!important}
+:root[data-theme="dark"] .topic-card{background:#1c3045!important;color:#edf4ff!important;border-color:#48657b!important}
+:root[data-theme="dark"] .topic-card-title{color:#72e7d7!important}
+:root[data-theme="dark"] .topic-card-count{color:#f1f7ff!important}
+:root[data-theme="dark"] .lesson-nav,
+:root[data-theme="dark"] .profilebar,
+:root[data-theme="dark"] .modal{background:#1c2b40!important;color:#edf4ff!important;border-color:#40556d!important}
+:root[data-theme="dark"] .leaderboard th{background:#26384d!important;color:#a8f4e6!important}
+:root[data-theme="dark"] .leaderboard td{color:#e6effa!important}
+:root[data-theme="dark"] .login-divider{color:#bdcbd9!important}
+:root[data-theme="dark"] .overlay{background:#020617df!important}
+
 </style>
 </head>
 <body>
 <canvas id="confetti"></canvas><audio id="questAudio" preload="auto"></audio><audio id="questBgAudio" preload="auto" loop></audio>
 <div class="wrap">
-<header class="top"><div class="brand">✈ ENGLISH LEARNING QUEST</div><div class="top-actions"><button type="button" class="tiny header-action compact-icon-action" id="profileBtn" aria-label="Hồ sơ" title="Hồ sơ" onclick="showProfile()"><span class="header-icon">👤</span></button><button type="button" class="tiny header-action compact-icon-action" id="breakBtn" aria-label="Tạm nghỉ" title="Tạm nghỉ" onclick="pauseSummary()"><span class="header-icon">⏸️</span></button><button class="tiny header-action" id="leaderboardBtn" aria-label="Bảng xếp hạng"><span class="header-icon">🏆</span><span class="header-label">Bảng xếp hạng</span></button><button type="button" class="tiny header-action is-off" id="bgMusicToggle" aria-label="Bật nhạc" title="Bật nhạc" onclick="toggleQuestBackgroundMusic()">🔇</button><button type="button" class="tiny theme-toggle" id="themeToggle" title="Chuyển sang chế độ tối" aria-label="Chuyển sang chế độ tối">🌙</button><button type="button" class="tiny header-action" id="returnWelcomeBtn" aria-label="Về màn hình chính" title="Về màn hình chính" onclick="returnToWelcome()"><span class="header-icon">🏠</span><span class="header-label">Màn hình chính</span></button></div></header>
+<header class="top"><div class="brand">✈ ENGLISH LEARNING QUEST</div><div class="top-actions"><button type="button" class="tiny header-action compact-icon-action" id="profileBtn" aria-label="Hồ sơ" title="Hồ sơ" onclick="showProfile()"><span class="header-icon">👤</span></button><button type="button" class="tiny header-action compact-icon-action" id="breakBtn" aria-label="Tạm nghỉ" title="Tạm nghỉ" onclick="pauseSummary()"><span class="header-icon">⏸️</span></button><button type="button" class="tiny header-action is-off" id="bgMusicToggle" aria-label="Bật nhạc" title="Bật nhạc" onclick="toggleQuestBackgroundMusic()">🔇</button><button type="button" class="tiny theme-toggle" id="themeToggle" title="Chuyển sang chế độ tối" aria-label="Chuyển sang chế độ tối">🌙</button><button class="tiny header-action" id="leaderboardBtn" aria-label="Bảng xếp hạng"><span class="header-icon">🏆</span><span class="header-label">Bảng xếp hạng</span></button><button type="button" class="tiny header-action" id="quickGuideBtn" aria-label="Hướng dẫn sử dụng" title="Hướng dẫn sử dụng" onclick="showQuickGuide()"><span class="header-icon">❔</span><span class="header-label">Hướng dẫn</span></button><button type="button" class="tiny header-action" id="returnWelcomeBtn" aria-label="Về màn hình chính" title="Về màn hình chính" onclick="returnToWelcome()"><span class="header-icon">🏠</span><span class="header-label">Màn hình chính</span></button></div></header>
 <section class="hero"><div class="plane" id="topicAvatar">🌍 ✈️ 🧭</div><h1>English Learning Quest</h1><p>Learn · Practice · Explore · Earn rewards</p></section>
 <section id="welcome" class="panel welcome">
 <div class="welcome-icon">🎒</div><h1>Chào mừng bạn đến với English Learning Quest!</h1><p>Chọn một chủ đề yêu thích, chinh phục thử thách qua từng cấp độ, tích lũy sao và mở khóa những phần thưởng thú vị. Bắt đầu hành trình học tiếng Anh theo cách vui hơn mỗi ngày nhé!</p>
