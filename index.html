@@ -251,6 +251,53 @@
 :root[data-theme="dark"] .overlay{background:#020617e8!important}
 :root[data-theme="dark"] .guide-account-note{color:#f8e9bf!important}
 
+/* Targeted dark-mode fixes for leaderboard highlight and profile summary tiles */
+:root[data-theme="dark"] .leaderboard tr.current-player,
+:root[data-theme="dark"] .leaderboard tr.current-player td{
+  background:#17483f!important;
+  color:#f2fffb!important;
+  border-color:#347568!important;
+}
+:root[data-theme="dark"] .leaderboard tr.current-player td:first-child,
+:root[data-theme="dark"] .leaderboard tr.current-player td b{
+  color:#ffffff!important;
+}
+:root[data-theme="dark"] .leaderboard tbody tr:not(.current-player) td{
+  background:#1c2b40!important;
+  color:#eaf2fc!important;
+}
+:root[data-theme="dark"] .summary-grid div{
+  background:#26384d!important;
+  color:#f3f7ff!important;
+  border:1px solid #526b83!important;
+}
+:root[data-theme="dark"] .summary-grid div b{
+  color:#67e8d2!important;
+}
+:root[data-theme="dark"] .summary-grid div small{
+  display:block;
+  color:#e2eaf5!important;
+  opacity:1!important;
+}
+:root[data-theme="dark"] #modalContent,
+:root[data-theme="dark"] #modalContent p,
+:root[data-theme="dark"] #modalContent li,
+:root[data-theme="dark"] #modalContent small,
+:root[data-theme="dark"] #modalContent label{
+  color:#eaf2fc!important;
+}
+:root[data-theme="dark"] #modalContent h2,
+:root[data-theme="dark"] #modalContent h3{
+  color:#70ead8!important;
+}
+:root[data-theme="dark"] #modalContent .summary-grid,
+:root[data-theme="dark"] #modalContent .summary-grid *{
+  text-shadow:none!important;
+}
+:root[data-theme="dark"] #modalContent .leaderboard-note{
+  color:#cbd8e8!important;
+}
+
 </style>
 </head>
 <body>
