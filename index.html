@@ -496,7 +496,7 @@ let questBgEnabled=false;
 let questBgWanted=false;
 function syncQuestMusicVisualState(){const b=$("bgMusicToggle"),bg=$("questBgAudio");if(!b)return;const playing=!!(questBgEnabled&&bg&&!bg.paused&&!bg.ended);b.classList.toggle("is-playing",playing);b.setAttribute("aria-label",playing?"Tắt nhạc":"Bật nhạc");b.title=playing?"Nhạc đang phát – nhấn để tắt":"Bật nhạc"}
 function updateQuestMusicButton(){const b=$("bgMusicToggle");if(!b)return;b.textContent=questBgEnabled?"🔊":"🔇";b.classList.toggle("is-off",!questBgEnabled);syncQuestMusicVisualState()}
-function getQuestBackgroundVolume(){return window.matchMedia&&window.matchMedia("(max-width: 768px)").matches?.02:.04}
+function getQuestBackgroundVolume(){return window.matchMedia&&window.matchMedia("(max-width: 768px)").matches?.03:.06}
 function startQuestBackgroundMusic(){questBgWanted=true;const bg=$("questBgAudio");if(!bg||!questBgEnabled)return;const celebration=$("questAudio");if(celebration&&!celebration.paused)return;bg.src=QUEST_AUDIO_TRACKS.background;bg.volume=getQuestBackgroundVolume();bg.loop=true;const p=bg.play();if(p&&p.then)p.then(syncQuestMusicVisualState).catch(()=>{syncQuestMusicVisualState();console.info("Trình duyệt chặn tự phát nhạc nền; hãy chạm nút Nhạc nền để bật.")});else syncQuestMusicVisualState()}
 function stopQuestBackgroundMusic(){questBgWanted=false;const bg=$("questBgAudio");if(bg){bg.pause();bg.currentTime=0}}
 function toggleQuestBackgroundMusic(){questBgEnabled=!questBgEnabled;updateQuestMusicButton();if(questBgEnabled&&questBgWanted)startQuestBackgroundMusic();else{const bg=$("questBgAudio");if(bg)bg.pause()}}
