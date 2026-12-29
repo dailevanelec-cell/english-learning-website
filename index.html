@@ -902,7 +902,7 @@ const LEVEL4_DATA={"travel":[{"id":"travel_l4_01","titleEn":"Planning a Trip","t
 let level4Mode=false,level4LessonIndex=0,level4State=null,level4Speech=null,level4SpeechStatus="idle",level4SpeechRate=1;
 function level4IsUnlocked(){
  if(!profile)return false;ensureTopicProfile(profile);
- const meta=profile.topicMeta&&profile.topicMeta.english;if(!meta)return false;
+ const meta=profile.topicMeta&&profile.topicMeta[activeTopic];if(!meta)return false;
  return [1,2,3].every(n=>{
   if(!(meta.completedLevels||[]).includes(n)||(meta.skippedLevels||{})[n])return false;
   const record=(meta.history||[]).find(x=>Number(x.level)===n);
