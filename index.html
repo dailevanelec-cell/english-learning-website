@@ -991,7 +991,7 @@ function level4CheckAnswers(){
 function openLevel4(){
  if(activeTopic!=="english"){toast("Level 4 hiện chỉ được mở cho chủ đề English.");return}
  if(!level4IsUnlocked()){toast("Bạn cần hoàn thành thực sự Level 1, Level 2 và Level 3 của English trước.");return}
- if(!level4State)level4State=level4LoadState();level4LessonIndex=level4State.currentLesson||0;level4Mode=true;$("miniGameLaunch").classList.add("hidden");
+ level4State=level4LoadState();level4LessonIndex=level4State.currentLesson||0;level4Mode=true;$("miniGameLaunch").classList.add("hidden");
  [1,2,3].forEach(n=>{const panel=$("level"+n);if(panel)panel.classList.add("hidden");const tab=document.querySelector('[data-tab="'+n+'"]');if(tab)tab.classList.remove("active")});
  $("level4").classList.remove("hidden");const tab=$("level4Tab");if(tab)tab.classList.add("active");
  $("hudLevel").textContent="4";$("hudLeft").textContent=(5-level4State.completedLessons.length)+"/5 bài";level4RenderLesson();window.scrollTo({top:0,behavior:"smooth"});
