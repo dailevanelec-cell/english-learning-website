@@ -1215,15 +1215,14 @@ async function showLeaderboard(){
 function showProfile(){
  if(!profile){toast("Bạn hãy đăng nhập hoặc bắt đầu học thử để xem hồ sơ.");return}
  ensureTopicProfile(profile);profile.history=profile.history||[];profile.completedLevels=profile.completedLevels||[];
- const l4=level4PlayerSummary(profile.id);
  const topicRows=["travel","friendship","english"].map(key=>{
-  const meta=profile.topicMeta[key]||{},total=key==="english"?4:3,done=(meta.completedLevels||[]).length+(key==="english"&&l4.completed===5?1:0);
+  const meta=profile.topicMeta[key]||{},l4=level4PlayerSummary(profile.id,key),done=(meta.completedLevels||[]).length+(l4.completed===5?1:0);
   const label=key==="travel"?"✈️ Travel":key==="friendship"?"🤝 Friendship":"📘 English";
-  return"<tr><td>"+label+"</td><td>"+done+"/"+total+" Level</td><td>"+(key==="english"?l4.completed+"/5 bài · "+l4.score+"/100 điểm":"—")+"</td></tr>";
+  return"<tr><td>"+label+"</td><td>"+done+"/4 Level</td><td>"+l4.completed+"/5 bài · "+l4.score+"/100 điểm</td></tr>";
  }).join("");
  const histories=["travel","friendship","english"].flatMap(key=>(profile.topicMeta[key]?.history||[]).map(h=>({topic:key,...h}))).slice(-9).reverse();
  const hist=histories.map(h=>"<li>"+(h.topic==="travel"?"Travel":h.topic==="friendship"?"Friendship":"English")+" · Level "+h.level+" · "+h.score+" điểm · "+h.percent+"% "+(h.skipped?"(Đã xác nhận nắm vững)":"")+"</li>").join("")||"<li>Chưa có lịch sử hoàn thành.</li>";
- openModal("<h2>👤 Hồ sơ: "+escapeHTML(profile.name)+"</h2><div class='summary-grid'><div><b>"+profile.totalStars+"</b><small>Sao ⭐</small></div><div><b>"+(profile.points||0)+"</b><small>Tổng điểm</small></div><div><b>"+(profile.bestScore||0)+"</b><small>Kỷ lục</small></div></div><h3>Tiến độ theo chủ đề</h3><div class='leaderboard-wrap'><table class='leaderboard'><thead><tr><th>Chủ đề</th><th>Level hoàn thành</th><th>Tiến độ Level 4</th></tr></thead><tbody>"+topicRows+"</tbody></table></div><p class='muted' style='font-size:12px'>Level 4 chỉ áp dụng cho chủ đề English. Tiến độ và điểm Level 4 được lưu riêng theo hồ sơ trên thiết bị này.</p><b>Lịch sử hoàn thành gần đây</b><ul>"+hist+"</ul><div class='actions'><button class='btn' id='profileOk'>Đóng</button><button class='btn line' id='changeName'>Đổi tên</button></div>");
+ openModal("<h2>👤 Hồ sơ: "+escapeHTML(profile.name)+"</h2><div class='summary-grid'><div><b>"+profile.totalStars+"</b><small>Sao ⭐</small></div><div><b>"+(profile.points||0)+"</b><small>Tổng điểm</small></div><div><b>"+(profile.bestScore||0)+"</b><small>Kỷ lục</small></div></div><h3>Tiến độ theo chủ đề</h3><div class='leaderboard-wrap'><table class='leaderboard'><thead><tr><th>Chủ đề</th><th>Level hoàn thành</th><th>Tiến độ Level 4</th></tr></thead><tbody>"+topicRows+"</tbody></table></div><p class='muted' style='font-size:12px'>Cả ba chủ đề đều có Level 4. Tiến độ và điểm Level 4 được lưu riêng theo từng chủ đề, theo hồ sơ trên thiết bị này; hiện chưa đồng bộ lên Supabase.</p><b>Lịch sử hoàn thành gần đây</b><ul>"+hist+"</ul><div class='actions'><button class='btn' id='profileOk'>Đóng</button><button class='btn line' id='changeName'>Đổi tên</button></div>");
  $("profileOk").onclick=closeModal;
  $("changeName").onclick=async()=>{closeModal();save();await sb.auth.signOut();cloudUser=null;profile=null;session=null;$("playerName").value="";$("playerEmail").value="";$("playerPassword").value="";$("loginFeedback").textContent="Bạn đã đăng xuất. Đăng nhập lại bằng email và mật khẩu.";$("game").classList.add("hidden");$("welcome").classList.remove("hidden")}
 }
