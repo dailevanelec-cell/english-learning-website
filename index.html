@@ -1006,7 +1006,7 @@ function level4ToggleAudio(){
 function level4SetRate(rate){level4SpeechRate=rate;document.querySelectorAll("[data-l4-rate]").forEach(b=>b.classList.toggle("active",Number(b.dataset.l4Rate)===rate));if(level4Speech){const wasPlaying=level4SpeechStatus==="playing";level4StopAudio(true);if(wasPlaying)level4ToggleAudio()}}
 function level4SetLesson(index){if(index<0||index>=LEVEL4_DATA[activeTopic].length)return;if(index>level4LessonIndex){const canAdvance=LEVEL4_DATA[activeTopic].slice(0,index).every(item=>level4State.completedLessons.includes(item.id));if(!canAdvance){toast("Vui lòng hoàn thành bài tập hiện tại để chuyển sang bài mới.");return}}level4StopAudio();level4LessonIndex=index;if(level4State){level4State.currentLesson=index;level4SaveState()}level4RenderLesson()}
 function level4RenderLesson(){
- const lesson=LEVEL4_DATA[activeTopic][level4LessonIndex],progress=level4LessonProgress(lesson),nav=$("l4LessonNav"),content=$("l4LessonContent");
+ const lesson=LEVEL4_DATA[activeTopic][level4LessonIndex],progress=level4LessonProgress(lesson),nav=$("l4LessonNav"),content=$("l4LessonContent");progress.optionsRevealed=lesson.blanks.map(()=>false);
  nav.innerHTML=LEVEL4_DATA[activeTopic].map((item,i)=>{const done=level4State.completedLessons.includes(item.id);return "<button type='button' data-l4-lesson='"+i+"' class='"+(i===level4LessonIndex?"active ":"")+(done?"done":"")+"'>"+(done?"✓ ":"")+"Bài "+(i+1)+"</button>"}).join("");
  content.innerHTML="<h3>"+escapeHTML(lesson.titleEn)+"</h3><p class='l4-subtitle'>"+escapeHTML(lesson.titleVi)+"</p>"+
  "<div class='l4-audio'><div class='l4-wave' id='l4Wave' aria-label='Hiệu ứng sóng âm thanh'>"+Array.from({length:21},()=>"<span></span>").join("")+"</div>"+
@@ -1016,11 +1016,11 @@ function level4RenderLesson(){
  "<div class='l4-translation-tools'><button type='button' class='btn line' id='l4TranslationToggle' aria-expanded='false'>Hiện bản dịch tiếng Việt</button></div>"+
  "<div class='l4-translation' id='l4Translation' hidden><strong>Bản dịch tiếng Việt</strong><p>"+escapeHTML(lesson.translation)+"</p></div>"+
  "<section class='l4-dictation' aria-labelledby='l4DictationTitle'><h4 id='l4DictationTitle'>✍️ Luyện gõ lại đoạn tiếng Anh</h4><p class='l4-dictation-hint'>Tự nhập lại toàn bộ đoạn văn phía trên để luyện nhớ từ vựng và cấu trúc câu.</p><textarea id='l4DictationInput' class='l4-dictation-input' rows='5' placeholder='Nhập lại đoạn tiếng Anh tại đây...'>"+escapeHTML(progress.dictationText||"")+"</textarea><div class='l4-dictation-actions'><button type='button' class='btn soft' id='l4CheckDictation'>✓ Kiểm tra đoạn văn</button><span class='l4-dictation-hint'>Không tính vào điểm Level 4.</span></div><div class='l4-dictation-feedback "+(progress.dictationCheckedAt?(progress.dictationCorrect?"good":"bad"):"")+"' id='l4DictationFeedback' aria-live='polite'>"+(progress.dictationCheckedAt?(progress.dictationCorrect?"✓ Chính xác! Bạn đã gõ đúng toàn bộ đoạn văn.":"Chưa khớp hoàn toàn. Hãy đối chiếu lại nội dung và thử lần nữa."):"")+"</div></section>"+
- "<div class='l4-blanks'>"+lesson.blanks.map((blank,i)=>{const value=progress.answers[i]||"",correct=!!progress.correct[i],revealed=!!progress.optionsRevealed[i];return "<div class='l4-blank'><div class='l4-blank-title'>"+(i+1)+". Chỗ trống</div>"+
+ "<div class='l4-blanks'>"+lesson.blanks.map((blank,i)=>{const value="",correct=!!progress.correct[i],revealed=false;return "<div class='l4-blank'><div class='l4-blank-title'>"+(i+1)+". Chỗ trống</div>"+
  "<div class='l4-options' style='"+(revealed?"":"display:none")+"' >"+blank.options.map(option=>"<button type='button' data-l4-choice='"+i+"' data-l4-value='"+escapeHTML(option)+"' class='"+(value.toLowerCase()===option.toLowerCase()?"selected":"")+"' "+(correct?"disabled":"")+">"+escapeHTML(option)+"</button>").join("")+"</div>"+
  "<input class='l4-answer' id='l4Answer"+i+"' data-l4-input='"+i+"' value='"+escapeHTML(value)+"' placeholder='Nhập từ tiếng Anh của bạn...' autocomplete='off' "+(correct?"disabled":"")+">"+
- "<div class='l4-hint'>"+(revealed?"Chọn 1 trong 3 đáp án hoặc nhập lại từ đúng.":"Nhập đáp án trước; nếu cần gợi ý, nhấn “Kiểm tra đáp án”.")+"</div><div class='l4-feedback "+(correct?"good":"")+"' id='l4Feedback"+i+"'>"+(correct?"✓ Chính xác! +5 điểm":"")+"</div></div>"}).join("")+"</div>"+
- "<div class='l4-actions l4-check-actions' style='margin-top:14px'><button type='button' class='btn gold' id='l4CheckAnswers' "+(progress.completed?"disabled":"")+">✓ Kiểm tra đáp án</button><button type='button' class='btn line' id='l4AnswersToggle' aria-expanded='"+String(lesson.blanks.every((blank,i)=>!!progress.optionsRevealed[i]))+"'>👁️ "+(lesson.blanks.every((blank,i)=>!!progress.optionsRevealed[i])?"Ẩn đáp án":"Hiện đáp án")+"</button></div>"+
+ "<div class='l4-hint'>"+(revealed?"Chọn 1 trong 3 đáp án hoặc tự nhập từ đúng.":"Tự nhập đáp án hoặc nhấn “Hiện đáp án” để xem 3 lựa chọn.")+"</div><div class='l4-feedback "+(correct?"good":"")+"' id='l4Feedback"+i+"'>"+(correct?"✓ Chính xác! +5 điểm":"")+"</div></div>"}).join("")+"</div>"+
+ "<div class='l4-actions l4-check-actions' style='margin-top:14px'><button type='button' class='btn gold' id='l4CheckAnswers' "+(progress.completed?"disabled":"")+">✓ Kiểm tra đáp án</button><button type='button' class='btn line' id='l4AnswersToggle' aria-expanded='false'>Hiện đáp án</button></div>"+
  "<div class='l4-result' id='l4LessonResult' "+(progress.completed?"":"hidden")+">🎉 Bạn đã hoàn thành bài học này! Điểm đạt được: "+Number(progress.score||0)+"/20.</div>"+
  "<div class='l4-actions' style='margin-top:14px'><button type='button' class='btn line' id='l4Previous' "+(level4LessonIndex===0?"disabled":"")+">← Bài trước</button><button type='button' class='btn soft' id='l4Next' "+(level4LessonIndex===4?"disabled":"")+">Bài tiếp theo →</button></div>";
  nav.querySelectorAll("[data-l4-lesson]").forEach(button=>button.addEventListener("click",()=>level4SetLesson(Number(button.dataset.l4Lesson))));
@@ -1031,7 +1031,7 @@ function level4RenderLesson(){
  $("l4AudioToggle").onclick=level4ToggleAudio;$("l4AudioStop").onclick=()=>level4StopAudio();
  document.querySelectorAll("[data-l4-rate]").forEach(button=>button.addEventListener("click",()=>level4SetRate(Number(button.dataset.l4Rate))));
  $("l4TranslationToggle").onclick=()=>{const translation=$("l4Translation"),show=translation.hidden;translation.hidden=!show;$("l4TranslationToggle").textContent=show?"Ẩn bản dịch tiếng Việt":"Hiện bản dịch tiếng Việt";$("l4TranslationToggle").setAttribute("aria-expanded",String(show))};
- $("l4CheckAnswers").onclick=level4CheckAnswers;const answersToggle=$("l4AnswersToggle");answersToggle.onclick=()=>{const allVisible=lesson.blanks.every((blank,i)=>!!progress.optionsRevealed[i]),show=!allVisible;lesson.blanks.forEach((blank,i)=>{progress.optionsRevealed[i]=show;const choices=content.querySelector(".l4-options:nth-of-type("+(i+1)+")");});content.querySelectorAll(".l4-options").forEach(el=>el.style.display=show?"flex":"none");answersToggle.textContent=show?"🙈 Ẩn đáp án":"👁️ Hiện đáp án";answersToggle.setAttribute("aria-expanded",String(show));level4SaveState()};$("l4Previous").onclick=()=>level4SetLesson(level4LessonIndex-1);$("l4Next").onclick=()=>level4SetLesson(level4LessonIndex+1);
+ $("l4CheckAnswers").onclick=level4CheckAnswers;const answersToggle=$("l4AnswersToggle");answersToggle.onclick=()=>{const show=answersToggle.getAttribute("aria-expanded")!=="true";progress.optionsRevealed=lesson.blanks.map(()=>show);content.querySelectorAll(".l4-options").forEach(el=>el.style.display=show?"flex":"none");answersToggle.textContent=show?"Ẩn đáp án":"Hiện đáp án";answersToggle.setAttribute("aria-expanded",String(show));level4SaveState()};$("l4Previous").onclick=()=>level4SetLesson(level4LessonIndex-1);$("l4Next").onclick=()=>level4SetLesson(level4LessonIndex+1);
  level4SetAudioUI();document.querySelectorAll("[data-l4-rate]").forEach(b=>b.classList.toggle("active",Number(b.dataset.l4Rate)===level4SpeechRate));level4RefreshProgress();
 }
 function level4DictationTarget(lesson){let index=0;return lesson.passage.replace(/\(____\)/g,()=>lesson.blanks[index++]?.answer||"")}
@@ -1047,17 +1047,23 @@ function level4CheckDictation(){
 function level4CheckAnswers(){
  const lesson=LEVEL4_DATA[activeTopic][level4LessonIndex],progress=level4LessonProgress(lesson);if(progress.completed)return;
  const values=lesson.blanks.map((blank,i)=>{const input=$("l4Answer"+i);return input?input.value.trim():""});
- const results=lesson.blanks.map((blank,i)=>clean(values[i])===clean(blank.answer));
- progress.attempts=lesson.blanks.map((blank,i)=>Number(progress.attempts[i]||0)+1);
+ progress.attempts=lesson.blanks.map((blank,i)=>Number(progress.attempts[i]||0)+(progress.correct[i]?0:1));
  progress.answers=values;
- if(results.every(Boolean)){
-  progress.answers=lesson.blanks.map(blank=>blank.answer);progress.correct=lesson.blanks.map(()=>true);progress.score=20;progress.completed=true;
+ let newlyCorrect=0,incorrect=0;
+ lesson.blanks.forEach((blank,i)=>{
+  if(progress.correct[i])return;
+  if(values[i]&&clean(values[i])===clean(blank.answer)){
+   progress.correct[i]=true;progress.answers[i]=blank.answer;progress.score=Number(progress.score||0)+5;newlyCorrect++;
+  }else{progress.correct[i]=false;incorrect++;}
+ });
+ if(lesson.blanks.every((blank,i)=>!!progress.correct[i])){
+  progress.completed=true;progress.score=20;
   if(!level4State.completedLessons.includes(lesson.id))level4State.completedLessons.push(lesson.id);
   level4SaveState();level4RenderLesson();toast("🎉 Chính xác! Bạn đã hoàn thành bài "+(level4LessonIndex+1)+" và nhận 20 điểm.");
  }else{
-  progress.correct=[];progress.score=0;
-  results.forEach((correct,i)=>{if(!correct)progress.optionsRevealed[i]=true});
-  level4SaveState();level4RenderLesson();toast("Chưa chính xác. Vui lòng kiểm tra lại và thực hiện lại cho đúng cả 4 đáp án.");
+  level4SaveState();level4RenderLesson();
+  const correctCount=progress.correct.filter(Boolean).length;
+  toast("Đã xác nhận "+correctCount+"/4 đáp án đúng. "+incorrect+" đáp án chưa chính xác; vui lòng làm lại các ô còn lại.");
  }
  updateHUD();
 }
