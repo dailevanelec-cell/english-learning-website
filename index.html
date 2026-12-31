@@ -676,11 +676,13 @@
 .l4-actions{display:flex;gap:8px;flex-wrap:wrap}
 .l4-actions button{flex:1 1 145px;min-height:44px}
 .l4-result{padding:13px;border-radius:12px;background:#e9f7f1;color:#155d48;font-weight:700;line-height:1.5}
+.l4-check-actions{align-items:stretch}.l4-check-actions button{flex:1 1 180px}.l4-help-panel{margin-top:10px;padding:14px 16px;border:1px solid var(--border,#d9e2e7);border-radius:12px;background:var(--soft,#f7f9fa);color:var(--text,#203040);font-size:13px;line-height:1.65}.l4-help-panel[hidden]{display:none}.l4-help-panel strong{display:block;margin-bottom:5px}.l4-help-panel ol{margin:7px 0;padding-left:21px}.l4-help-panel li{margin:4px 0}.l4-help-panel p{margin:8px 0 0}.l4-help-panel b{font-weight:800}
 .l4-result[hidden]{display:none}
 :root[data-theme="dark"] .l4-heading{background:linear-gradient(135deg,#183b3a,#1d3039);border-color:#315c59;color:#b8f2e5}
 :root[data-theme="dark"] .l4-heading p,:root[data-theme="dark"] .l4-subtitle,:root[data-theme="dark"] .l4-progress-top,:root[data-theme="dark"] .l4-speed,:root[data-theme="dark"] .l4-hint{color:#b8c7d4}
 :root[data-theme="dark"] .l4-article,:root[data-theme="dark"] .l4-lesson-nav button,:root[data-theme="dark"] .l4-options button,:root[data-theme="dark"] .l4-speed button,:root[data-theme="dark"] .l4-answer{background:#182b3b;color:#edf4fa;border-color:#40566a}
 :root[data-theme="dark"] .l4-audio,:root[data-theme="dark"] .l4-blank,:root[data-theme="dark"] .l4-translation{background:#142636;border-color:#40566a}
+:root[data-theme="dark"] .l4-help-panel{background:#142636;border-color:#40566a;color:#edf4fa}
 :root[data-theme="dark"] .l4-dictation{background:#142636!important;border-color:#40566a!important;color:#edf4fa}
 :root[data-theme="dark"] .l4-dictation h4{color:#b8f2e5}
 :root[data-theme="dark"] .l4-dictation-hint{color:#b8c7d4}
@@ -1018,7 +1020,8 @@ function level4RenderLesson(){
  "<div class='l4-options' style='"+(revealed?"":"display:none")+"' >"+blank.options.map(option=>"<button type='button' data-l4-choice='"+i+"' data-l4-value='"+escapeHTML(option)+"' class='"+(value.toLowerCase()===option.toLowerCase()?"selected":"")+"' "+(correct?"disabled":"")+">"+escapeHTML(option)+"</button>").join("")+"</div>"+
  "<input class='l4-answer' id='l4Answer"+i+"' data-l4-input='"+i+"' value='"+escapeHTML(value)+"' placeholder='Nhập từ tiếng Anh của bạn...' autocomplete='off' "+(correct?"disabled":"")+">"+
  "<div class='l4-hint'>"+(revealed?"Chọn 1 trong 3 đáp án hoặc nhập lại từ đúng.":"Nhập đáp án trước; nếu cần gợi ý, nhấn “Kiểm tra đáp án”.")+"</div><div class='l4-feedback "+(correct?"good":"")+"' id='l4Feedback"+i+"'>"+(correct?"✓ Chính xác! +5 điểm":"")+"</div></div>"}).join("")+"</div>"+
- "<div class='l4-actions' style='margin-top:14px'><button type='button' class='btn gold' id='l4CheckAnswers' "+(progress.completed?"disabled":"")+">✓ Kiểm tra đáp án</button></div>"+
+ "<div class='l4-actions l4-check-actions' style='margin-top:14px'><button type='button' class='btn gold' id='l4CheckAnswers' "+(progress.completed?"disabled":"")+">✓ Kiểm tra đáp án</button><button type='button' class='btn line' id='l4HelpToggle' aria-expanded='false' aria-controls='l4HelpPanel'>❔ Hướng dẫn cách làm</button></div>"+
+ "<div class='l4-help-panel' id='l4HelpPanel' hidden><strong>💡 Cách làm bài Level 4</strong><ol><li>Đọc đoạn văn và thử tự nhập từ tiếng Anh vào từng chỗ trống.</li><li>Nhấn <b>Kiểm tra đáp án</b> để kiểm tra câu trả lời.</li><li>Nếu chưa đúng hoặc chưa biết, hệ thống sẽ hiện 3 lựa chọn gợi ý cho chỗ trống đó.</li><li>Chọn một từ phù hợp hoặc nhập lại đáp án, sau đó nhấn kiểm tra lần nữa.</li><li>Hoàn thành đủ 4 chỗ trống đúng để hoàn tất bài học.</li></ol><p>Mỗi chỗ trống đúng được 5 điểm; mỗi bài tối đa 20 điểm. Bạn có thể mở/đóng phần hướng dẫn bất cứ lúc nào.</p></div>"+
  "<div class='l4-result' id='l4LessonResult' "+(progress.completed?"":"hidden")+">🎉 Bạn đã hoàn thành bài học này! Điểm đạt được: "+Number(progress.score||0)+"/20.</div>"+
  "<div class='l4-actions' style='margin-top:14px'><button type='button' class='btn line' id='l4Previous' "+(level4LessonIndex===0?"disabled":"")+">← Bài trước</button><button type='button' class='btn soft' id='l4Next' "+(level4LessonIndex===4?"disabled":"")+">Bài tiếp theo →</button></div>";
  nav.querySelectorAll("[data-l4-lesson]").forEach(button=>button.addEventListener("click",()=>level4SetLesson(Number(button.dataset.l4Lesson))));
@@ -1029,7 +1032,7 @@ function level4RenderLesson(){
  $("l4AudioToggle").onclick=level4ToggleAudio;$("l4AudioStop").onclick=()=>level4StopAudio();
  document.querySelectorAll("[data-l4-rate]").forEach(button=>button.addEventListener("click",()=>level4SetRate(Number(button.dataset.l4Rate))));
  $("l4TranslationToggle").onclick=()=>{const translation=$("l4Translation"),show=translation.hidden;translation.hidden=!show;$("l4TranslationToggle").textContent=show?"Ẩn bản dịch tiếng Việt":"Hiện bản dịch tiếng Việt";$("l4TranslationToggle").setAttribute("aria-expanded",String(show))};
- $("l4CheckAnswers").onclick=level4CheckAnswers;$("l4Previous").onclick=()=>level4SetLesson(level4LessonIndex-1);$("l4Next").onclick=()=>level4SetLesson(level4LessonIndex+1);
+ $("l4CheckAnswers").onclick=level4CheckAnswers;const helpToggle=$("l4HelpToggle"),helpPanel=$("l4HelpPanel");helpToggle.onclick=()=>{const show=helpPanel.hidden;helpPanel.hidden=!show;helpToggle.setAttribute("aria-expanded",String(show));helpToggle.textContent=show?"✖ Đóng hướng dẫn":"❔ Hướng dẫn cách làm"};$("l4Previous").onclick=()=>level4SetLesson(level4LessonIndex-1);$("l4Next").onclick=()=>level4SetLesson(level4LessonIndex+1);
  level4SetAudioUI();document.querySelectorAll("[data-l4-rate]").forEach(b=>b.classList.toggle("active",Number(b.dataset.l4Rate)===level4SpeechRate));level4RefreshProgress();
 }
 function level4DictationTarget(lesson){let index=0;return lesson.passage.replace(/\(____\)/g,()=>lesson.blanks[index++]?.answer||"")}
