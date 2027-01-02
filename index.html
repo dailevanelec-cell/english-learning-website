@@ -1069,7 +1069,7 @@ function level4RenderLesson(){
 function level4DictationTarget(lesson){let index=0;return lesson.passage.replace(/\(____\)/g,()=>lesson.blanks[index++]?.answer||"")}
 function level4NormalizeDictation(value){return String(value||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim()}
 function level4DictationDiffHTML(userText,targetText){
- const clean=value=>String(value||"").replace(/\\b\\d+\\.\\s*\\(____\\)/g,"").replace(/\\(____\\)/g,"").trim();
+ const clean=value=>String(value||"").replace(/\b\d+\.\s*\(____\)/g,"").replace(/\(____\)/g,"").trim();
  const splitSentences=value=>(clean(value).match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
  const user=splitSentences(userText),target=splitSentences(targetText),norm=x=>level4NormalizeDictation(x);
  const n=user.length,m=target.length,dp=Array.from({length:n+1},()=>Array(m+1).fill(0));
