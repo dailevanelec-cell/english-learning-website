@@ -1072,25 +1072,33 @@ function level4DictationDiffHTML(userText,targetText){
  const clean=value=>String(value||"").replace(/\b\d+\.\s*\(____\)/g,"").replace(/\(____\)/g,"").trim();
  const splitSentences=value=>(clean(value).match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
  const user=splitSentences(userText),target=splitSentences(targetText),norm=x=>level4NormalizeDictation(x);
- const n=user.length,m=target.length,dp=Array.from({length:n+1},()=>Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=norm(user[i])===norm(target[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
- const ops=[];let i=0,j=0;
- while(i<n||j<m){
-  if(i<n&&j<m&&norm(user[i])===norm(target[j])){ops.push({type:"same",text:user[i]});i++;j++}
-  else if(i<n&&(j===m||dp[i+1][j]>=dp[i][j+1])){ops.push({type:"wrong",text:user[i]});i++}
-  else{ops.push({type:"missing",text:target[j]});j++}
+ const tokens=x=>norm(x).split(/\s+/).filter(Boolean);
+ const similarity=(a,b)=>{
+  const aa=tokens(a),bb=tokens(b),setA=new Set(aa),setB=new Set(bb);
+  let common=0;for(const word of setA)if(setB.has(word))common++;
+  const overlap=(2*common)/(setA.size+setB.size||1);
+  const compactA=norm(a).replace(/\s/g,""),compactB=norm(b).replace(/\s/g,"");
+  let prev=Array.from({length:compactB.length+1},(_,i)=>i);
+  for(let i=1;i<=compactA.length;i++){const row=[i];for(let j=1;j<=compactB.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(compactA[i-1]===compactB[j-1]?0:1));prev=row}
+  const edit=1-prev[compactB.length]/Math.max(compactA.length,compactB.length,1);
+  return overlap*.72+edit*.28;
+ };
+ const pairs=[],usedTarget=new Set();
+ // Match each submitted sentence to the most similar original sentence, rather than pairing by position.
+ const candidates=[];for(let i=0;i<user.length;i++)for(let j=0;j<target.length;j++)candidates.push({i,j,score:similarity(user[i],target[j]),exact:norm(user[i])===norm(target[j])});
+ candidates.sort((a,b)=>Number(b.exact)-Number(a.exact)||b.score-a.score);
+ const usedUser=new Set();
+ for(const c of candidates){if(usedUser.has(c.i)||usedTarget.has(c.j))continue;usedUser.add(c.i);usedTarget.add(c.j);pairs.push(c)}
+ pairs.sort((a,b)=>a.i-b.i);
+ let html="",hasIssues=false;
+ for(const pair of pairs){
+  const submitted=user[pair.i],expected=target[pair.j];
+  if(pair.exact){html+="<p class='l4-dictation-sentence'>"+escapeHTML(submitted)+"</p>";continue}
+  hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Câu bạn nhập chưa chính xác</strong><p class='l4-dictation-wrong'>"+escapeHTML(submitted)+"</p><strong>Câu đúng tương ứng</strong><p class='l4-dictation-correct'>"+escapeHTML(expected)+"</p></div>";
  }
- let html="",fixes=[],k=0,hasIssues=false;
- while(k<ops.length){
-  if(ops[k].type==="same"){html+="<p class='l4-dictation-sentence'>"+escapeHTML(ops[k].text)+"</p>";k++;continue}
-  const group=[];while(k<ops.length&&ops[k].type!=="same")group.push(ops[k++]);
-  const wrong=group.filter(x=>x.type==="wrong"),missing=group.filter(x=>x.type==="missing"),paired=Math.min(wrong.length,missing.length);
-  for(let p=0;p<paired;p++){hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Câu cần điều chỉnh</strong><p class='l4-dictation-wrong'>"+escapeHTML(wrong[p].text)+"</p><strong>Câu đúng</strong><p class='l4-dictation-correct'>"+escapeHTML(missing[p].text)+"</p></div>";fixes.push("Thay câu: <strong>"+escapeHTML(wrong[p].text)+"</strong> bằng: <strong>"+escapeHTML(missing[p].text)+"</strong>")}
-  for(let p=paired;p<wrong.length;p++){hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Câu bạn nhập chưa có trong đoạn gốc</strong><p class='l4-dictation-wrong'>"+escapeHTML(wrong[p].text)+"</p></div>";fixes.push("Kiểm tra hoặc xóa câu: <strong>"+escapeHTML(wrong[p].text)+"</strong>")}
-  for(let p=paired;p<missing.length;p++){hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Thiếu câu</strong><p class='l4-dictation-missing'>"+escapeHTML(missing[p].text)+"</p></div>";fixes.push("Bổ sung câu: <strong>"+escapeHTML(missing[p].text)+"</strong>")}
- }
- const correct=!hasIssues&&norm(clean(userText))===norm(clean(targetText));
- return "<div class='l4-dictation-diff'><strong>"+(correct?"✓ Đoạn văn chính xác":"Đối chiếu theo từng câu — phần cần sửa được đánh dấu đỏ")+"</strong><div class='l4-dictation-sentences'>"+(html||"<p>—</p>")+"</div>"+(fixes.length?"<div class='l4-dictation-fixes'><strong>Gợi ý điều chỉnh:</strong><ul>"+fixes.map(x=>"<li>"+x+"</li>").join("")+"</ul></div>":"")+"</div>";
+ for(let j=0;j<target.length;j++)if(!usedTarget.has(j)){hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Chưa nhập câu này</strong><p class='l4-dictation-missing'>"+escapeHTML(target[j])+"</p></div>"}
+ const correct=!hasIssues&&user.length===target.length&&user.every((line,index)=>norm(line)===norm(target[index]));
+ return "<div class='l4-dictation-diff'><strong>"+(correct?"✓ Đoạn văn chính xác":"Đối chiếu theo câu — câu sai được ghép với câu gốc tương ứng")+"</strong><div class='l4-dictation-sentences'>"+(html||"<p>—</p>")+"</div></div>";
 }
 function level4CheckDictation(){
  const lesson=LEVEL4_DATA[activeTopic][level4LessonIndex],progress=level4LessonProgress(lesson),input=$("l4DictationInput"),feedback=$("l4DictationFeedback");
