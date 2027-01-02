@@ -1019,7 +1019,7 @@ function level4RefreshProgress(){const done=level4State.completedLessons.length;
 function level4StopAudio(resumeMusic=true){
  const utterance=level4Speech;level4Speech=null;level4SpeechStatus="idle";
  if("speechSynthesis"in window){try{window.speechSynthesis.cancel()}catch(e){}}
- const wave=$("l4Wave"),toggle=$("l4AudioToggle");if(wave)wave.classList.remove("is-playing");if(toggle)toggle.textContent="▶ Phát";
+ level4SetAudioUI();
  if(resumeMusic&&questBgWanted&&questBgEnabled)startQuestBackgroundMusic();
 }
 function level4SetAudioUI(){const wave=$("l4Wave"),toggle=$("l4AudioToggle"),pause=$("l4AudioPause");if(wave)wave.classList.toggle("is-playing",level4SpeechStatus==="playing");if(toggle)toggle.textContent=level4SpeechStatus==="paused"?"▶ Tiếp tục":"▶ Phát";if(pause){pause.disabled=level4SpeechStatus!=="playing";pause.textContent="Ⅱ Tạm dừng"}}
@@ -1058,7 +1058,7 @@ function level4RenderLesson(){
  nav.querySelectorAll("[data-l4-lesson]").forEach(button=>button.addEventListener("click",()=>level4SetLesson(Number(button.dataset.l4Lesson))));
  content.querySelectorAll("[data-l4-choice]").forEach(button=>button.addEventListener("click",()=>{const i=Number(button.dataset.l4Choice),input=$("l4Answer"+i);if(!input||input.disabled)return;input.value=button.dataset.l4Value;progress.answers[i]=input.value;content.querySelectorAll("[data-l4-choice='"+i+"']").forEach(b=>b.classList.toggle("selected",b===button));level4SaveState()}));
  content.querySelectorAll("[data-l4-input]").forEach(input=>input.addEventListener("input",()=>{const i=Number(input.dataset.l4Input);progress.answers[i]=input.value;content.querySelectorAll("[data-l4-choice='"+i+"']").forEach(b=>b.classList.toggle("selected",b.dataset.l4Value.toLowerCase()===input.value.trim().toLowerCase()));level4SaveState()}));
- const dictationInput=$("l4DictationInput");if(dictationInput)dictationInput.addEventListener("input",()=>{progress.dictationText=dictationInput.value;progress.dictationUpdatedAt=Date.now();progress.dictationCheckedAt=0;progress.dictationCorrect=null;const feedback=$("l4DictationFeedback");if(feedback){feedback.className="l4-dictation-feedback";feedback.textContent=""}level4SaveState()});
+ const dictationInput=$("l4DictationInput");if(dictationInput)dictationInput.addEventListener("input",()=>{progress.dictationText=dictationInput.value;progress.dictationUpdatedAt=Date.now();progress.dictationCheckedAt=0;progress.dictationCorrect=null;const feedback=$("l4DictationFeedback");if(feedback){feedback.className="l4-dictation-feedback";feedback.textContent=""}const diff=$("l4DictationDiff");if(diff)diff.innerHTML="";level4SaveState()});
  $("l4CheckDictation").onclick=level4CheckDictation;
  $("l4AudioToggle").onclick=level4ToggleAudio;$("l4AudioPause").onclick=level4PauseAudio;$("l4AudioStop").onclick=()=>level4StopAudio();
  document.querySelectorAll("[data-l4-rate]").forEach(button=>button.addEventListener("click",()=>level4SetRate(Number(button.dataset.l4Rate))));
