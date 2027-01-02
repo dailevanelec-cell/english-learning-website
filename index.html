@@ -670,7 +670,7 @@
 .l4-dictation-input:focus{outline:2px solid #329a87;outline-offset:1px}
 .l4-dictation-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
 .l4-dictation-actions .l4-dictation-hint{margin:0}
-.l4-dictation-feedback{font-size:13px;line-height:1.5;margin-top:8px;min-height:0}.l4-gap-index{display:inline-block;margin-right:3px;color:var(--accent,#2bbda7);font-size:.78em;font-weight:900;vertical-align:super}.l4-dictation-diff{margin-top:9px;padding:10px 12px;border:1px solid var(--border,#d9e2e7);border-radius:10px;background:var(--card,#fff);font-size:13px;line-height:1.8;overflow-wrap:anywhere}.l4-dictation-diff p{margin:5px 0}.l4-dictation-wrong,.l4-dictation-missing{color:#dc4545;background:rgba(220,69,69,.12);border-bottom:2px solid #dc4545;border-radius:3px;padding:1px 3px;font-weight:800}.l4-dictation-fixes{color:var(--text,#203040)}.l4-dictation-fixes strong{color:#16805d}:root[data-theme='dark'] .l4-dictation-diff{background:#102232;border-color:#40566a}
+.l4-dictation-feedback{font-size:13px;line-height:1.5;margin-top:8px;min-height:0}.l4-gap-index{display:inline-block;margin-right:3px;color:var(--accent,#2bbda7);font-size:.78em;font-weight:900;vertical-align:super}.l4-dictation-diff{margin-top:9px;padding:10px 12px;border:1px solid var(--border,#d9e2e7);border-radius:10px;background:var(--card,#fff);font-size:13px;line-height:1.8;overflow-wrap:anywhere}.l4-dictation-sentences{margin-top:8px}.l4-dictation-sentence{margin:5px 0;line-height:1.65}.l4-dictation-issue{margin:9px 0;padding:10px 12px;border:1px solid rgba(220,69,69,.28);border-left:4px solid #dc4545;border-radius:9px;background:rgba(220,69,69,.045)}.l4-dictation-issue strong{display:block;margin:2px 0 4px;font-size:12px;color:#b83d3d}.l4-dictation-issue p{margin:3px 0 8px;line-height:1.65}.l4-dictation-wrong,.l4-dictation-missing{color:#c83232;background:rgba(220,69,69,.11);border-radius:5px;padding:3px 5px;font-weight:700}.l4-dictation-correct{color:#16805d;font-weight:700}.l4-dictation-fixes ul{margin:5px 0 0;padding-left:20px}.l4-dictation-fixes li{margin:5px 0;line-height:1.6}:root[data-theme='dark'] .l4-dictation-issue{background:rgba(220,69,69,.08)}.l4-dictation-diff p{margin:5px 0}.l4-dictation-wrong,.l4-dictation-missing{color:#dc4545;background:rgba(220,69,69,.12);border-bottom:2px solid #dc4545;border-radius:3px;padding:1px 3px;font-weight:800}.l4-dictation-fixes{color:var(--text,#203040)}.l4-dictation-fixes strong{color:#16805d}:root[data-theme='dark'] .l4-dictation-diff{background:#102232;border-color:#40566a}
 .l4-dictation-feedback:empty{display:none}
 .l4-dictation-feedback.good{color:#16805d;font-weight:700}.l4-dictation-feedback.bad{color:#bd542f}
 .l4-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -1069,12 +1069,28 @@ function level4RenderLesson(){
 function level4DictationTarget(lesson){let index=0;return lesson.passage.replace(/\(____\)/g,()=>lesson.blanks[index++]?.answer||"")}
 function level4NormalizeDictation(value){return String(value||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim()}
 function level4DictationDiffHTML(userText,targetText){
- const user=String(userText||"").trim().split(/\s+/).filter(Boolean),target=String(targetText||"").trim().split(/\s+/).filter(Boolean),norm=x=>level4NormalizeDictation(x);
+ const clean=value=>String(value||"").replace(/\\b\\d+\\.\\s*\\(____\\)/g,"").replace(/\\(____\\)/g,"").trim();
+ const splitSentences=value=>(clean(value).match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
+ const user=splitSentences(userText),target=splitSentences(targetText),norm=x=>level4NormalizeDictation(x);
  const n=user.length,m=target.length,dp=Array.from({length:n+1},()=>Array(m+1).fill(0));
  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=norm(user[i])===norm(target[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
- const ops=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&norm(user[i])===norm(target[j])){ops.push({type:"same",u:user[i]});i++;j++}else if(i<n&&(j===m||dp[i+1][j]>=dp[i][j+1])){ops.push({type:"wrong",u:user[i]});i++}else{ops.push({type:"missing",t:target[j]});j++}}
- let html="",fixes=[],k=0;while(k<ops.length){if(ops[k].type==="same"){html+=escapeHTML(ops[k].u)+" ";k++;continue}const group=[];while(k<ops.length&&ops[k].type!=="same")group.push(ops[k++]);const wrong=group.filter(x=>x.type==="wrong"),missing=group.filter(x=>x.type==="missing"),pairs=Math.min(wrong.length,missing.length);for(let p=0;p<pairs;p++){html+="<span class='l4-dictation-wrong' title='Cần sửa thành: "+escapeHTML(missing[p].t)+"'>"+escapeHTML(wrong[p].u)+"</span> ";fixes.push(escapeHTML(wrong[p].u)+" → <strong>"+escapeHTML(missing[p].t)+"</strong>")}for(let p=pairs;p<wrong.length;p++){html+="<span class='l4-dictation-wrong' title='Từ thừa, cần xóa'>"+escapeHTML(wrong[p].u)+"</span> ";fixes.push("Bỏ từ <strong>"+escapeHTML(wrong[p].u)+"</strong>")}for(let p=pairs;p<missing.length;p++){html+="<span class='l4-dictation-missing'>[thiếu: "+escapeHTML(missing[p].t)+"]</span> ";fixes.push("Thêm từ <strong>"+escapeHTML(missing[p].t)+"</strong>")}}
- const correct=norm(user.join(" "))===norm(target.join(" "));return "<div class='l4-dictation-diff'><strong>"+(correct?"✓ Đoạn văn chính xác":"Các phần cần điều chỉnh được đánh dấu màu đỏ")+"</strong><p>"+(html.trim()||"—")+"</p>"+(fixes.length?"<p class='l4-dictation-fixes'><strong>Gợi ý sửa:</strong> "+fixes.join("; ")+"</p>":"")+"</div>";
+ const ops=[];let i=0,j=0;
+ while(i<n||j<m){
+  if(i<n&&j<m&&norm(user[i])===norm(target[j])){ops.push({type:"same",text:user[i]});i++;j++}
+  else if(i<n&&(j===m||dp[i+1][j]>=dp[i][j+1])){ops.push({type:"wrong",text:user[i]});i++}
+  else{ops.push({type:"missing",text:target[j]});j++}
+ }
+ let html="",fixes=[],k=0,hasIssues=false;
+ while(k<ops.length){
+  if(ops[k].type==="same"){html+="<p class='l4-dictation-sentence'>"+escapeHTML(ops[k].text)+"</p>";k++;continue}
+  const group=[];while(k<ops.length&&ops[k].type!=="same")group.push(ops[k++]);
+  const wrong=group.filter(x=>x.type==="wrong"),missing=group.filter(x=>x.type==="missing"),paired=Math.min(wrong.length,missing.length);
+  for(let p=0;p<paired;p++){hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Câu cần điều chỉnh</strong><p class='l4-dictation-wrong'>"+escapeHTML(wrong[p].text)+"</p><strong>Câu đúng</strong><p class='l4-dictation-correct'>"+escapeHTML(missing[p].text)+"</p></div>";fixes.push("Thay câu: <strong>"+escapeHTML(wrong[p].text)+"</strong> bằng: <strong>"+escapeHTML(missing[p].text)+"</strong>")}
+  for(let p=paired;p<wrong.length;p++){hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Câu bạn nhập chưa có trong đoạn gốc</strong><p class='l4-dictation-wrong'>"+escapeHTML(wrong[p].text)+"</p></div>";fixes.push("Kiểm tra hoặc xóa câu: <strong>"+escapeHTML(wrong[p].text)+"</strong>")}
+  for(let p=paired;p<missing.length;p++){hasIssues=true;html+="<div class='l4-dictation-issue'><strong>Thiếu câu</strong><p class='l4-dictation-missing'>"+escapeHTML(missing[p].text)+"</p></div>";fixes.push("Bổ sung câu: <strong>"+escapeHTML(missing[p].text)+"</strong>")}
+ }
+ const correct=!hasIssues&&norm(clean(userText))===norm(clean(targetText));
+ return "<div class='l4-dictation-diff'><strong>"+(correct?"✓ Đoạn văn chính xác":"Đối chiếu theo từng câu — phần cần sửa được đánh dấu đỏ")+"</strong><div class='l4-dictation-sentences'>"+(html||"<p>—</p>")+"</div>"+(fixes.length?"<div class='l4-dictation-fixes'><strong>Gợi ý điều chỉnh:</strong><ul>"+fixes.map(x=>"<li>"+x+"</li>").join("")+"</ul></div>":"")+"</div>";
 }
 function level4CheckDictation(){
  const lesson=LEVEL4_DATA[activeTopic][level4LessonIndex],progress=level4LessonProgress(lesson),input=$("l4DictationInput"),feedback=$("l4DictationFeedback");
